@@ -1,0 +1,64 @@
+max_iterations: 50
+checkpoint_interval: 5
+log_level: "INFO"
+random_seed: 42
+diff_based_evolution: false
+max_code_length: 4000
+
+llm:
+  api_base: "https://api.deepseek.com/v1"
+  api_key: ${DEEPSEEK_API_KEY}
+  models:
+    - name: "deepseek-chat"
+      weight: 1.0
+  temperature: 0.8
+  max_tokens: 1500
+  timeout: 120
+
+database:
+  population_size: 16
+  archive_size: 24
+  num_islands: 2
+  feature_dimensions:
+    - "model_id"
+    - "diversity"
+    - "balanced_accuracy"
+  feature_bins: 5
+
+evaluator:
+  timeout: 180
+  max_retries: 1
+  cascade_evaluation: false
+  parallel_evaluations: 1
+
+prompt:
+  system_message: |
+    You are evolving machine learning pipeline configurations for an AutoML experiment.
+    Modify only the code inside the EVOLVE block.
+    The candidate program must define get_pipeline_config().
+    Return a Python dictionary with these keys: imputer, scaler, encoder, transformation, feature_selection, feature_selection_k, model, params.
+    Use only values from this search space:
+    - imputer: mean, median
+    - scaler: none, standard, minmax
+    - encoder: onehot, ordinal
+    - transformation: none, polynomial_features, quantile_uniform
+    - feature_selection: none, select_k_best
+    - feature_selection_k: 3, 5, 10, all
+    - model logistic_regression params: C in [0.01, 0.1, 1.0, 10.0, 100.0], max_iter in [300, 500, 1000], class_weight in [None, balanced]
+    - model random_forest params: n_estimators in [50, 100, 200, 300], max_depth in [None, 3, 5, 10, 20], min_samples_split in [2, 5, 10], min_samples_leaf in [1, 2, 4], class_weight in [None, balanced]
+    - model svm params: C in [0.01, 0.1, 1.0, 10.0, 100.0], kernel in [linear, rbf], gamma in [scale, auto], class_weight in [None, balanced]
+    - model mlp params: hidden_layer_sizes in [(50,), (100,), (50, 50), (100, 50)], activation in [relu, tanh], alpha in [0.0001, 0.001, 0.01], learning_rate_init in [0.001, 0.01], max_iter in [300, 500]
+    - model xgboost params: n_estimators in [50, 100, 200, 300], max_depth in [3, 5, 7], learning_rate in [0.01, 0.05, 0.1, 0.2], subsample in [0.8, 1.0], colsample_bytree in [0.8, 1.0]
+    The evaluator uses a fixed dataset, split, metric, and validation code. Do not try to change them.
+  num_top_programs: 2
+  num_diverse_programs: 5
+
+
+evolution_trace:
+  enabled: true
+  format: "jsonl"
+  include_code: true
+  include_prompts: true
+  output_path: null
+  buffer_size: 1
+  compress: false
