@@ -1,0 +1,44 @@
+{
+  "interpretation": "Multiclass classification with 3 imbalanced classes, all numeric features (some likely encoded categorical), many skewed features, some outliers, no missing values.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean",
+      "median"
+    ],
+    "scaler": [
+      "standard",
+      "minmax"
+    ],
+    "encoder": [
+      "onehot",
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform",
+      "polynomial_features"
+    ],
+    "feature_selection": [
+      "select_k_best",
+      "none"
+    ]
+  },
+  "mutation_guidance": [
+    "Consider using quantile_uniform transformation to handle skewed numeric features.",
+    "Use standard or minmax scaling to normalize feature scales.",
+    "Try select_k_best with k=10 or 5 to reduce dimensionality and noise.",
+    "For tree-based models, set class_weight='balanced' to address class imbalance.",
+    "For logistic_regression, use balanced class_weight to help with imbalance.",
+    "Avoid svm and mlp due to high dimensionality and potential sensitivity to skewed data.",
+    "Consider polynomial_features to capture interactions among numeric features.",
+    "Use mean or median imputation as placeholder, though no missing values exist."
+  ]
+}

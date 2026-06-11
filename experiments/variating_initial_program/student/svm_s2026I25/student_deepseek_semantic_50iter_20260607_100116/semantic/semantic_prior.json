@@ -1,0 +1,39 @@
+{
+  "interpretation": "Multiclass classification (3 classes) with all numeric features, some skewed, no missing values, and moderate class imbalance. Outliers present in several features. Many features are likely encoded categoricals.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "mlp",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard",
+      "minmax"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models (random_forest, xgboost) for robustness to outliers and skewed features.",
+    "Use quantile_uniform transformation to reduce skew and handle outliers.",
+    "Consider select_k_best with k=10 or 'all' to reduce noise from many encoded categorical features.",
+    "Enable class_weight='balanced' in logistic_regression and random_forest to handle imbalance.",
+    "Use median imputation as a safe default for skewed numeric features.",
+    "Start with ordinal encoding since all features are numeric-like; onehot may cause high dimensionality.",
+    "Avoid mlp and svm initially due to sensitivity to scaling and outliers; try them later with careful preprocessing."
+  ]
+}

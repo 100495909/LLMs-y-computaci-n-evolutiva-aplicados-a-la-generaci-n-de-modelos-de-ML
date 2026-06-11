@@ -1,0 +1,36 @@
+{
+  "interpretation": "The dataset consists entirely of numeric features with moderate class imbalance and many skewed/outlier-prone columns, suggesting robust models and preprocessing that handle non-linearity and outliers.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "logistic_regression",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models for handling skewed and outlier features.",
+    "Use median imputation to resist outlier influence.",
+    "Apply quantile uniform transformation to reduce skewness.",
+    "Standard scaling helps SVM/MLP but consider tree models first.",
+    "Select k best features to reduce noise from many skewed columns.",
+    "Enable class_weight='balanced' for tree models to address imbalance."
+  ]
+}

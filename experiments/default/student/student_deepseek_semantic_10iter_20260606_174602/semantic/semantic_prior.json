@@ -1,0 +1,38 @@
+{
+  "interpretation": "Multiclass classification with all numeric features, some with high skew and outliers, requiring robust scaling and handling of skewed distributions.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard",
+      "minmax"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Focus on tree-based models (RandomForest, XGBoost) for robustness to skewed features and outliers.",
+    "Use quantile_uniform transformation to handle skewed numeric features and reduce outlier impact.",
+    "Set class_weight to 'balanced' for logistic regression and SVM to handle class imbalance.",
+    "Use median imputation as it is robust to skewed distributions.",
+    "Consider feature selection with select_k_best to reduce dimensionality given many features.",
+    "Avoid SVM and MLP as they are sensitive to unscaled data and outliers without careful tuning."
+  ]
+}

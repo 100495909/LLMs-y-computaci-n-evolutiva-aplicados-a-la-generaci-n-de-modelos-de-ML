@@ -1,0 +1,36 @@
+{
+  "interpretation": "Adult income dataset with moderate imbalance, missing values, skewed numeric features, mixed types, and a high-cardinality categorical. Tree-based models likely robust.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models for handling mixed types and outliers",
+    "Use median imputation for skewed numeric features",
+    "Consider ordinal encoding for high-cardinality categoricals",
+    "Apply quantile uniform transformation to reduce skew",
+    "Use class_weight='balanced' for logistic_regression and random_forest",
+    "Explore select_k_best with k=10 or all to reduce dimensionality"
+  ]
+}

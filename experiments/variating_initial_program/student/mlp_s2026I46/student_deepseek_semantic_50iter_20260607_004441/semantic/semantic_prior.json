@@ -1,0 +1,35 @@
+{
+  "interpretation": "Multi-class classification on numeric features with moderate class imbalance and many skewed/outlier-prone columns; likely encoded categorical features present.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "logistic_regression",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Focus on tree-based models robust to skewed features and outliers.",
+    "Prefer scaler=standard and transformation=quantile_uniform to handle skewed numeric features.",
+    "Use select_k_best with k between 5 and 10 to reduce noise from high-cardinality encoded features.",
+    "Consider class_weight='balanced' or subsample=0.8 to address class imbalance.",
+    "Avoid linear models (logistic_regression, svm) due to skew and potential non-linear relationships."
+  ]
+}

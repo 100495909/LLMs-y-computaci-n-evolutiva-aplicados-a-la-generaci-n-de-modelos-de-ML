@@ -1,0 +1,37 @@
+{
+  "interpretation": "Adult dataset: binary classification with moderate imbalance (76/24), 6 numeric and 8 categorical features, some missing values in 3 columns, 3 skewed numeric features, one high-cardinality categorical (native_country with 41 unique values), and possible outliers in hours_per_week. Preprocessing should handle missing values, scale skewed features, encode high-cardinality categoricals carefully, and consider class imbalance.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer ordinal encoding for high-cardinality categoricals to avoid explosion.",
+    "Use quantile_uniform to reduce skew on fnlwgt, capital_gain, capital_loss.",
+    "Apply median imputation for robustness against outliers in hours_per_week.",
+    "Try class_weight='balanced' for logistic_regression or random_forest.",
+    "Use select_k_best with k=10 to reduce dimensionality from high-cardinality features.",
+    "Avoid SVM/MLP due to training time on 26k samples with many categoricals.",
+    "Consider XGBoost with subsample=0.8 to handle class imbalance."
+  ]
+}

@@ -1,0 +1,408 @@
+max_iterations: 50
+checkpoint_interval: 5
+log_level: "INFO"
+random_seed: 42
+diff_based_evolution: false
+max_code_length: 4000
+
+llm:
+  api_base: "https://api.deepseek.com/v1"
+  api_key: ${DEEPSEEK_API_KEY}
+  models:
+    - name: "deepseek-chat"
+      weight: 1.0
+  temperature: 0.7
+  max_tokens: 1200
+  timeout: 120
+
+database:
+  population_size: 20
+  archive_size: 32
+  num_islands: 2
+  feature_dimensions:
+    - "model_id"
+    - "diversity"
+    - "balanced_accuracy"
+  feature_bins: 5
+
+evaluator:
+  timeout: 180
+  max_retries: 1
+  cascade_evaluation: false
+  parallel_evaluations: 1
+
+prompt:
+  system_message: |
+    You are evolving machine learning pipeline configurations for an AutoML experiment.
+    Modify only the code inside the EVOLVE block.
+    The candidate program must define get_pipeline_config().
+    Return a Python dictionary with these keys: imputer, scaler, encoder, transformation, feature_selection, feature_selection_k, model, params.
+    Use only values from this search space:
+    - imputer: mean, median
+    - scaler: none, standard, minmax
+    - encoder: onehot, ordinal
+    - transformation: none, polynomial_features, quantile_uniform
+    - feature_selection: none, select_k_best
+    - feature_selection_k: 3, 5, 10, all
+    - model logistic_regression params: C in [0.01, 0.1, 1.0, 10.0, 100.0], max_iter in [300, 500, 1000], class_weight in [None, balanced]
+    - model random_forest params: n_estimators in [50, 100, 200, 300], max_depth in [None, 3, 5, 10, 20], min_samples_split in [2, 5, 10], min_samples_leaf in [1, 2, 4], class_weight in [None, balanced]
+    - model svm params: C in [0.01, 0.1, 1.0, 10.0, 100.0], kernel in [linear, rbf], gamma in [scale, auto], class_weight in [None, balanced]
+    - model mlp params: hidden_layer_sizes in [(50,), (100,), (50, 50), (100, 50)], activation in [relu, tanh], alpha in [0.0001, 0.001, 0.01], learning_rate_init in [0.001, 0.01], max_iter in [300, 500]
+    - model xgboost params: n_estimators in [50, 100, 200, 300], max_depth in [3, 5, 7], learning_rate in [0.01, 0.05, 0.1, 0.2], subsample in [0.8, 1.0], colsample_bytree in [0.8, 1.0]
+    The evaluator uses a fixed dataset, split, metric, and validation code. Do not try to change them.
+    Balance improvement and diversity. Prefer refining high-performing configurations, but avoid returning an identical or near-identical configuration when recent candidates are very similar.
+
+    Additional dataset context for this run:
+    The following profile was computed deterministically before evolution. Use it as guidance when mutating pipeline configurations, while still respecting the allowed search space exactly.
+
+    Dataset profile:
+    {
+      "dataset": "student",
+      "target": "Target",
+      "n_samples": 3539,
+      "n_features": 36,
+      "feature_types": {
+        "numeric": 36,
+        "categorical": 0
+      },
+      "numeric_columns": [
+        "Marital status",
+        "Application mode",
+        "Application order",
+        "Course",
+        "Daytime/evening attendance\t",
+        "Previous qualification",
+        "Previous qualification (grade)",
+        "Nacionality",
+        "Mother's qualification",
+        "Father's qualification",
+        "Mother's occupation",
+        "Father's occupation",
+        "Admission grade",
+        "Displaced",
+        "Educational special needs",
+        "Debtor",
+        "Tuition fees up to date",
+        "Gender",
+        "Scholarship holder",
+        "Age at enrollment",
+        "International",
+        "Curricular units 1st sem (credited)",
+        "Curricular units 1st sem (enrolled)",
+        "Curricular units 1st sem (evaluations)",
+        "Curricular units 1st sem (approved)",
+        "Curricular units 1st sem (grade)",
+        "Curricular units 1st sem (without evaluations)",
+        "Curricular units 2nd sem (credited)",
+        "Curricular units 2nd sem (enrolled)",
+        "Curricular units 2nd sem (evaluations)",
+        "Curricular units 2nd sem (approved)",
+        "Curricular units 2nd sem (grade)",
+        "Curricular units 2nd sem (without evaluations)",
+        "Unemployment rate",
+        "Inflation rate",
+        "GDP"
+      ],
+      "categorical_columns": [],
+      "class_balance": {
+        "0": {
+          "count": 1137,
+          "rate": 0.3213
+        },
+        "1": {
+          "count": 635,
+          "rate": 0.1794
+        },
+        "2": {
+          "count": 1767,
+          "rate": 0.4993
+        }
+      },
+      "missing_values": {
+        "global_rate": 0.0,
+        "columns": {}
+      },
+      "categorical_cardinality": {},
+      "high_cardinality_categorical_features": [],
+      "numeric_skew": {
+        "Marital status": 4.4216,
+        "Application mode": 0.3973,
+        "Application order": 1.88,
+        "Course": -3.7755,
+        "Daytime/evening attendance\t": -2.528,
+        "Previous qualification": 2.803,
+        "Previous qualification (grade)": 0.3289,
+        "Nacionality": 11.0169,
+        "Mother's qualification": 0.0123,
+        "Father's qualification": -0.2993,
+        "Mother's occupation": 5.4344,
+        "Father's occupation": 5.4352,
+        "Admission grade": 0.5499,
+        "Displaced": -0.196,
+        "Educational special needs": 9.1323,
+        "Debtor": 2.4953,
+        "Tuition fees up to date": -2.3633,
+        "Gender": 0.6262,
+        "Scholarship holder": 1.1392,
+        "Age at enrollment": 2.0459,
+        "International": 6.1813,
+        "Curricular units 1st sem (credited)": 4.2029,
+        "Curricular units 1st sem (enrolled)": 1.6497,
+        "Curricular units 1st sem (evaluations)": 0.901,
+        "Curricular units 1st sem (approved)": 0.7753,
+        "Curricular units 1st sem (grade)": -1.5524,
+        "Curricular units 1st sem (without evaluations)": 7.6003,
+        "Curricular units 2nd sem (credited)": 4.6778,
+        "Curricular units 2nd sem (enrolled)": 0.8526,
+        "Curricular units 2nd sem (evaluations)": 0.3488,
+        "Curricular units 2nd sem (approved)": 0.3265,
+        "Curricular units 2nd sem (grade)": -1.3002,
+        "Curricular units 2nd sem (without evaluations)": 7.6895,
+        "Unemployment rate": 0.2111,
+        "Inflation rate": 0.2688,
+        "GDP": -0.3926
+      },
+      "skewed_numeric_features": [
+        "Marital status",
+        "Application order",
+        "Course",
+        "Daytime/evening attendance\t",
+        "Previous qualification",
+        "Nacionality",
+        "Mother's occupation",
+        "Father's occupation",
+        "Educational special needs",
+        "Debtor",
+        "Tuition fees up to date",
+        "Scholarship holder",
+        "Age at enrollment",
+        "International",
+        "Curricular units 1st sem (credited)",
+        "Curricular units 1st sem (enrolled)",
+        "Curricular units 1st sem (grade)",
+        "Curricular units 1st sem (without evaluations)",
+        "Curricular units 2nd sem (credited)",
+        "Curricular units 2nd sem (grade)",
+        "Curricular units 2nd sem (without evaluations)"
+      ],
+      "possible_outlier_features": [
+        {
+          "column": "Curricular units 2nd sem (grade)",
+          "outlier_rate": 0.2009
+        },
+        {
+          "column": "Curricular units 1st sem (grade)",
+          "outlier_rate": 0.1673
+        },
+        {
+          "column": "Application order",
+          "outlier_rate": 0.1218
+        },
+        {
+          "column": "Age at enrollment",
+          "outlier_rate": 0.1012
+        },
+        {
+          "column": "Course",
+          "outlier_rate": 0.0989
+        },
+        {
+          "column": "Curricular units 1st sem (enrolled)",
+          "outlier_rate": 0.0966
+        },
+        {
+          "column": "Curricular units 2nd sem (enrolled)",
+          "outlier_rate": 0.0848
+        },
+        {
+          "column": "Mother's occupation",
+          "outlier_rate": 0.0398
+        },
+        {
+          "column": "Curricular units 1st sem (approved)",
+          "outlier_rate": 0.0398
+        },
+        {
+          "column": "Father's occupation",
+          "outlier_rate": 0.0396
+        },
+        {
+          "column": "Previous qualification (grade)",
+          "outlier_rate": 0.0381
+        },
+        {
+          "column": "Curricular units 1st sem (evaluations)",
+          "outlier_rate": 0.037
+        },
+        {
+          "column": "Curricular units 2nd sem (evaluations)",
+          "outlier_rate": 0.026
+        },
+        {
+          "column": "Admission grade",
+          "outlier_rate": 0.0192
+        }
+      ],
+      "possible_encoded_categorical_features": [
+        {
+          "column": "Marital status",
+          "unique_values": 6,
+          "unique_rate": 0.0017
+        },
+        {
+          "column": "Application mode",
+          "unique_values": 18,
+          "unique_rate": 0.0051
+        },
+        {
+          "column": "Application order",
+          "unique_values": 8,
+          "unique_rate": 0.0023
+        },
+        {
+          "column": "Course",
+          "unique_values": 17,
+          "unique_rate": 0.0048
+        },
+        {
+          "column": "Daytime/evening attendance\t",
+          "unique_values": 2,
+          "unique_rate": 0.0006
+        },
+        {
+          "column": "Previous qualification",
+          "unique_values": 17,
+          "unique_rate": 0.0048
+        },
+        {
+          "column": "Nacionality",
+          "unique_values": 19,
+          "unique_rate": 0.0054
+        },
+        {
+          "column": "Displaced",
+          "unique_values": 2,
+          "unique_rate": 0.0006
+        },
+        {
+          "column": "Educational special needs",
+          "unique_values": 2,
+          "unique_rate": 0.0006
+        },
+        {
+          "column": "Debtor",
+          "unique_values": 2,
+          "unique_rate": 0.0006
+        },
+        {
+          "column": "Tuition fees up to date",
+          "unique_values": 2,
+          "unique_rate": 0.0006
+        },
+        {
+          "column": "Gender",
+          "unique_values": 2,
+          "unique_rate": 0.0006
+        },
+        {
+          "column": "Scholarship holder",
+          "unique_values": 2,
+          "unique_rate": 0.0006
+        },
+        {
+          "column": "International",
+          "unique_values": 2,
+          "unique_rate": 0.0006
+        },
+        {
+          "column": "Curricular units 1st sem (without evaluations)",
+          "unique_values": 11,
+          "unique_rate": 0.0031
+        },
+        {
+          "column": "Curricular units 2nd sem (credited)",
+          "unique_values": 19,
+          "unique_rate": 0.0054
+        },
+        {
+          "column": "Curricular units 2nd sem (approved)",
+          "unique_values": 20,
+          "unique_rate": 0.0057
+        },
+        {
+          "column": "Curricular units 2nd sem (without evaluations)",
+          "unique_values": 10,
+          "unique_rate": 0.0028
+        },
+        {
+          "column": "Unemployment rate",
+          "unique_values": 10,
+          "unique_rate": 0.0028
+        },
+        {
+          "column": "Inflation rate",
+          "unique_values": 9,
+          "unique_rate": 0.0025
+        },
+        {
+          "column": "GDP",
+          "unique_values": 10,
+          "unique_rate": 0.0028
+        }
+      ]
+    }
+
+    Semantic prior inferred from the dataset profile:
+    {
+      "interpretation": "Multiclass classification on a medium-sized (3539 samples) all-numeric dataset with no missing values and many skewed features and outliers. The target is imbalanced (class 2 dominates). Several columns are likely encoded categoricals. Robust preprocessing and handling of imbalance are key.",
+      "recommended_models": [
+        "random_forest",
+        "xgboost",
+        "logistic_regression"
+      ],
+      "discouraged_models": [
+        "svm",
+        "mlp"
+      ],
+      "recommended_preprocessing": {
+        "imputer": [
+          "mean"
+        ],
+        "scaler": [
+          "standard"
+        ],
+        "encoder": [
+          "ordinal"
+        ],
+        "transformation": [
+          "quantile_uniform"
+        ],
+        "feature_selection": [
+          "select_k_best"
+        ]
+      },
+      "mutation_guidance": [
+        "Prefer tree-based models (random_forest, xgboost) for robustness to skew and outliers.",
+        "Use standard scaler to normalize numeric features.",
+        "Apply quantile_uniform transformation to handle skewed features.",
+        "Consider select_k_best feature selection with k=10 or 'all' to reduce noise from encoded categoricals.",
+        "For logistic_regression, try class_weight='balanced' to handle imbalance.",
+        "For random_forest and xgboost, use class_weight='balanced' or adjust sample weights.",
+        "Avoid SVM and MLP due to sensitivity to outliers and scaling without extensive tuning.",
+        "Use ordinal encoder for likely ordinal encoded categorical features."
+      ]
+    }
+
+    Use the semantic prior to make more informed mutations, but keep exploring alternative valid configurations when previous results suggest they may improve balanced_accuracy.
+  num_top_programs: 2
+  num_diverse_programs: 5
+
+
+evolution_trace:
+  enabled: true
+  format: "jsonl"
+  include_code: true
+  include_prompts: true
+  output_path: null
+  buffer_size: 1
+  compress: false

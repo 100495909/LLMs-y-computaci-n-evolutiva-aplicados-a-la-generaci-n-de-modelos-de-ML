@@ -1,0 +1,80 @@
+2026-06-06 17:41:57,704 - openevolve.controller - INFO - Logging to experiments\default\student\student_deepseek_10iter_20260606_174157\logs\openevolve_20260606_174157.log
+2026-06-06 17:41:57,706 - openevolve.controller - INFO - Set random seed to 42 for reproducibility
+2026-06-06 17:41:57,910 - openevolve.llm.openai - INFO - Initialized OpenAI LLM with model: deepseek-chat
+2026-06-06 17:41:57,911 - openevolve.llm.ensemble - INFO - Initialized LLM ensemble with models: deepseek-chat (weight: 1.00)
+2026-06-06 17:41:58,089 - openevolve.prompt.sampler - INFO - Initialized prompt sampler
+2026-06-06 17:41:58,095 - openevolve.prompt.sampler - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-06-06 17:41:58,096 - openevolve.database - INFO - Initialized program database with 0 programs
+2026-06-06 17:41:58,097 - openevolve.evaluator - INFO - Successfully loaded evaluation function from evolve/evaluator.py
+2026-06-06 17:41:58,098 - openevolve.evaluator - INFO - Initialized evaluator with evolve/evaluator.py
+2026-06-06 17:41:58,102 - openevolve.controller - INFO - Initialized OpenEvolve with evolve/initial_program.py
+2026-06-06 17:41:58,104 - openevolve.evolution_trace - INFO - Evolution tracer initialized: experiments\default\student\student_deepseek_10iter_20260606_174157\evolution_trace.jsonl
+2026-06-06 17:41:58,106 - openevolve.controller - INFO - Evolution tracing enabled: experiments\default\student\student_deepseek_10iter_20260606_174157\evolution_trace.jsonl
+2026-06-06 17:41:58,108 - openevolve.controller - INFO - Adding initial program to database
+2026-06-06 17:41:59,279 - openevolve.evaluator - INFO - Evaluated program 60bfa8eb-4876-407b-a94e-32bf0326adcb in 1.17s: combined_score=0.6763, accuracy=0.7674, accuracy_std=0.0070, balanced_accuracy=0.6763, balanced_accuracy_std=0.0078, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:41:59,280 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 2, 'diversity': 0, 'balanced_accuracy': 2}
+2026-06-06 17:41:59,281 - openevolve.process_parallel - INFO - Initialized process parallel controller with 1 workers
+2026-06-06 17:41:59,281 - openevolve.process_parallel - INFO - Set max None tasks per child
+2026-06-06 17:41:59,282 - openevolve.process_parallel - INFO - Started process pool with 1 processes
+2026-06-06 17:41:59,282 - openevolve.controller - INFO - Using island-based evolution with 2 islands
+2026-06-06 17:41:59,282 - openevolve.database - INFO - Island Status:
+2026-06-06 17:41:59,282 - openevolve.database - INFO -  * Island 0: 1 programs, best=0.6763, avg=0.6763, diversity=0.00, gen=0 (best: 60bfa8eb-4876-407b-a94e-32bf0326adcb)
+2026-06-06 17:41:59,282 - openevolve.database - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-06-06 17:41:59,283 - openevolve.process_parallel - INFO - Starting process-based evolution from iteration 1 for 10 iterations (total: 11)
+2026-06-06 17:41:59,375 - openevolve.process_parallel - INFO - Early stopping disabled
+2026-06-06 17:42:07,651 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 2, 'diversity': 2, 'balanced_accuracy': 4}
+2026-06-06 17:42:07,654 - openevolve.process_parallel - INFO - Iteration 1: Program a8914ce3-9d74-4896-94f6-a6fcf66d8f3b (parent: 60bfa8eb-4876-407b-a94e-32bf0326adcb) completed in 6.10s
+2026-06-06 17:42:07,654 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6808, accuracy=0.7217, accuracy_std=0.0154, balanced_accuracy=0.6808, balanced_accuracy_std=0.0137, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:42:13,051 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 2, 'diversity': 2, 'balanced_accuracy': 4}
+2026-06-06 17:42:13,053 - openevolve.process_parallel - INFO - Iteration 2: Program 5a0808ee-5f98-4dd1-ad7d-be7e2df1e16a (parent: 60bfa8eb-4876-407b-a94e-32bf0326adcb) completed in 5.40s
+2026-06-06 17:42:13,053 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6808, accuracy=0.7217, accuracy_std=0.0154, balanced_accuracy=0.6808, balanced_accuracy_std=0.0137, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:42:16,896 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 2, 'diversity': 0, 'balanced_accuracy': 0}
+2026-06-06 17:42:16,903 - openevolve.process_parallel - INFO - Iteration 3: Program 6794c491-0f41-4c7c-92bb-814f2f9ef47e (parent: 60bfa8eb-4876-407b-a94e-32bf0326adcb) completed in 3.84s
+2026-06-06 17:42:16,903 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6688, accuracy=0.7140, accuracy_std=0.0137, balanced_accuracy=0.6688, balanced_accuracy_std=0.0175, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:42:26,210 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 2, 'diversity': 1, 'balanced_accuracy': 0}
+2026-06-06 17:42:26,211 - openevolve.process_parallel - INFO - Iteration 4: Program 6b7fd40a-68bc-4f4d-9fa1-eeeff71483b5 (parent: 5a0808ee-5f98-4dd1-ad7d-be7e2df1e16a) completed in 9.32s
+2026-06-06 17:42:26,211 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6339, accuracy=0.6940, accuracy_std=0.0177, balanced_accuracy=0.6339, balanced_accuracy_std=0.0198, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:42:32,140 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 2, 'diversity': 4, 'balanced_accuracy': 4}
+2026-06-06 17:42:32,143 - openevolve.process_parallel - INFO - Iteration 5: Program f9618d4f-8523-4c39-be6b-8dee3ed7eed8 (parent: 60bfa8eb-4876-407b-a94e-32bf0326adcb) completed in 5.92s
+2026-06-06 17:42:32,143 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6808, accuracy=0.7217, accuracy_std=0.0154, balanced_accuracy=0.6808, balanced_accuracy_std=0.0137, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:42:32,143 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 5
+2026-06-06 17:42:32,143 - openevolve.database - INFO - Island Status:
+2026-06-06 17:42:32,144 - openevolve.database - INFO -  * Island 0: 4 programs, best=0.6808, avg=0.6767, diversity=6.67, gen=3 (best: a8914ce3-9d74-4896-94f6-a6fcf66d8f3b)
+2026-06-06 17:42:32,144 - openevolve.database - INFO -    Island 1: 2 programs, best=0.6808, avg=0.6573, diversity=3.00, gen=2 (best: 5a0808ee-5f98-4dd1-ad7d-be7e2df1e16a)
+2026-06-06 17:42:32,162 - openevolve.database - INFO - Saved database with 6 programs to experiments\default\student\student_deepseek_10iter_20260606_174157\checkpoints\checkpoint_5
+2026-06-06 17:42:32,165 - openevolve.controller - INFO - Saved best program at checkpoint 5 with metrics: combined_score=0.6808, accuracy=0.7217, accuracy_std=0.0154, balanced_accuracy=0.6808, balanced_accuracy_std=0.0137, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:42:32,165 - openevolve.controller - INFO - Saved checkpoint at iteration 5 to experiments\default\student\student_deepseek_10iter_20260606_174157\checkpoints\checkpoint_5
+2026-06-06 17:42:37,552 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 2, 'diversity': 4, 'balanced_accuracy': 4}
+2026-06-06 17:42:37,553 - openevolve.process_parallel - INFO - Iteration 6: Program c0a09704-0ff6-4b29-8e0f-5937c538da35 (parent: 6b7fd40a-68bc-4f4d-9fa1-eeeff71483b5) completed in 5.42s
+2026-06-06 17:42:37,554 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6808, accuracy=0.7217, accuracy_std=0.0154, balanced_accuracy=0.6808, balanced_accuracy_std=0.0137, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:42:47,674 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 2, 'diversity': 1, 'balanced_accuracy': 0}
+2026-06-06 17:42:47,676 - openevolve.process_parallel - INFO - Iteration 7: Program 26b25746-9eb1-4e85-bcf1-70780fc03920 (parent: a8914ce3-9d74-4896-94f6-a6fcf66d8f3b) completed in 10.12s
+2026-06-06 17:42:47,677 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6339, accuracy=0.6940, accuracy_std=0.0177, balanced_accuracy=0.6339, balanced_accuracy_std=0.0198, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:42:56,370 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 2, 'diversity': 0, 'balanced_accuracy': 0}
+2026-06-06 17:42:56,371 - openevolve.process_parallel - INFO - Iteration 8: Program d5144aed-0c27-4c83-9c84-48b04d737331 (parent: c0a09704-0ff6-4b29-8e0f-5937c538da35) completed in 8.69s
+2026-06-06 17:42:56,371 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6350, accuracy=0.6965, accuracy_std=0.0182, balanced_accuracy=0.6350, balanced_accuracy_std=0.0163, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:43:01,629 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 2, 'diversity': 0, 'balanced_accuracy': 3}
+2026-06-06 17:43:01,631 - openevolve.process_parallel - INFO - Iteration 9: Program 0d97c090-f83f-4c80-b8db-85f4640f12ad (parent: 26b25746-9eb1-4e85-bcf1-70780fc03920) completed in 5.27s
+2026-06-06 17:43:01,631 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6678, accuracy=0.7121, accuracy_std=0.0153, balanced_accuracy=0.6678, balanced_accuracy_std=0.0171, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:43:07,326 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 2, 'diversity': 0, 'balanced_accuracy': 4}
+2026-06-06 17:43:07,327 - openevolve.process_parallel - INFO - Iteration 10: Program 1b0192dd-4008-478d-b8f9-53d53c0be5be (parent: 6b7fd40a-68bc-4f4d-9fa1-eeeff71483b5) completed in 5.69s
+2026-06-06 17:43:07,327 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6808, accuracy=0.7217, accuracy_std=0.0154, balanced_accuracy=0.6808, balanced_accuracy_std=0.0137, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:43:07,329 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 10
+2026-06-06 17:43:07,329 - openevolve.database - INFO - Island Status:
+2026-06-06 17:43:07,329 - openevolve.database - INFO -  * Island 0: 6 programs, best=0.6808, avg=0.6681, diversity=5.97, gen=5 (best: a8914ce3-9d74-4896-94f6-a6fcf66d8f3b)
+2026-06-06 17:43:07,329 - openevolve.database - INFO -    Island 1: 5 programs, best=0.6808, avg=0.6623, diversity=1.17, gen=5 (best: 5a0808ee-5f98-4dd1-ad7d-be7e2df1e16a)
+2026-06-06 17:43:07,352 - openevolve.database - INFO - Saved database with 11 programs to experiments\default\student\student_deepseek_10iter_20260606_174157\checkpoints\checkpoint_10
+2026-06-06 17:43:07,354 - openevolve.controller - INFO - Saved best program at checkpoint 10 with metrics: combined_score=0.6808, accuracy=0.7217, accuracy_std=0.0154, balanced_accuracy=0.6808, balanced_accuracy_std=0.0137, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:43:07,354 - openevolve.controller - INFO - Saved checkpoint at iteration 10 to experiments\default\student\student_deepseek_10iter_20260606_174157\checkpoints\checkpoint_10
+2026-06-06 17:43:07,369 - openevolve.database - INFO - Saved database with 11 programs to experiments\default\student\student_deepseek_10iter_20260606_174157\checkpoints\checkpoint_10
+2026-06-06 17:43:07,372 - openevolve.controller - INFO - Saved best program at checkpoint 10 with metrics: combined_score=0.6808, accuracy=0.7217, accuracy_std=0.0154, balanced_accuracy=0.6808, balanced_accuracy_std=0.0137, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:43:07,372 - openevolve.controller - INFO - Saved checkpoint at iteration 10 to experiments\default\student\student_deepseek_10iter_20260606_174157\checkpoints\checkpoint_10
+2026-06-06 17:43:07,726 - openevolve.process_parallel - INFO - Stopped process pool
+2026-06-06 17:43:07,727 - openevolve.evolution_trace - INFO - Evolution tracing complete. Total traces: 10
+2026-06-06 17:43:07,727 - openevolve.evolution_trace - INFO - Improvement rate: 60.00%
+2026-06-06 17:43:07,727 - openevolve.evolution_trace - INFO - Best improvements: {'combined_score': 0.04692087637871056, 'accuracy': 0.027692406044478646, 'accuracy_std': 0.008435341093070862, 'balanced_accuracy': 0.04692087637871056, 'balanced_accuracy_std': 0.009704135742397603, 'valid_pipeline': 0.0, 'model_id': 0.0, 'n_samples': 0, 'n_features': 0}
+2026-06-06 17:43:07,727 - openevolve.evolution_trace - INFO - Worst declines: {'combined_score': -0.04692087637871056, 'accuracy': -0.05340661184762541, 'accuracy_std': -0.002312230668292916, 'balanced_accuracy': -0.04692087637871056, 'balanced_accuracy_std': -0.006089312920506355, 'valid_pipeline': 0.0, 'model_id': 0.0, 'n_samples': 0, 'n_features': 0}
+2026-06-06 17:43:07,727 - openevolve.controller - INFO - Evolution tracer closed
+2026-06-06 17:43:07,727 - openevolve.controller - INFO - Using tracked best program: a8914ce3-9d74-4896-94f6-a6fcf66d8f3b
+2026-06-06 17:43:07,728 - openevolve.controller - INFO - Evolution complete. Best program has metrics: combined_score=0.6808, accuracy=0.7217, accuracy_std=0.0154, balanced_accuracy=0.6808, balanced_accuracy_std=0.0137, valid_pipeline=1.0000, model_id=1.0000, n_samples=3539.0000, n_features=36.0000
+2026-06-06 17:43:07,730 - openevolve.controller - INFO - Saved best program to experiments\default\student\student_deepseek_10iter_20260606_174157\best\best_program.py with program info to experiments\default\student\student_deepseek_10iter_20260606_174157\best\best_program_info.json

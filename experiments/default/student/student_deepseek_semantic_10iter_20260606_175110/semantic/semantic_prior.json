@@ -1,0 +1,35 @@
+{
+  "interpretation": "Multiclass classification with 36 numeric features (many low-cardinality encoded categoricals), no missing values, moderate class imbalance, several skewed and outlier-prone features.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "logistic_regression",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try quantile_uniform transformation to reduce skew and handle outliers before scaling.",
+    "Use select_k_best with k around 10 to reduce dimensionality from many low-cardinality features.",
+    "Prefer tree-based models (xgboost, random_forest) for robustness to outliers and skewed features.",
+    "Consider balanced class_weight in logistic_regression if tested, but start with tree ensembles.",
+    "Avoid linear models without careful scaling and outlier handling due to skewed distributions."
+  ]
+}

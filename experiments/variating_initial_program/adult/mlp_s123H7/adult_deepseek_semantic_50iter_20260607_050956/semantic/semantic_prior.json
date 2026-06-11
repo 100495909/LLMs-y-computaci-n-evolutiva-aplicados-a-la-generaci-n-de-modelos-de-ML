@@ -1,0 +1,38 @@
+{
+  "interpretation": "Adult census dataset with binary classification, moderate imbalance (76/24), mix of numeric and categorical features, some skewed numeric features, missing values in three categorical columns, and one high-cardinality categorical feature (native_country).",
+  "recommended_models": [
+    "xgboost",
+    "random_forest",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean",
+      "median"
+    ],
+    "scaler": [
+      "standard",
+      "minmax"
+    ],
+    "encoder": [
+      "onehot",
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try using quantile_uniform transformation to reduce skew on fnlwgt, capital_gain, capital_loss.",
+    "Consider ordinal encoding for native_country to avoid high-dimensional one-hot.",
+    "Experiment with class_weight='balanced' in models to handle class imbalance.",
+    "Use select_k_best with k=10 or 5 to reduce noise from high-cardinality categorical.",
+    "For MLP, consider scaling and transformation as it is sensitive to skewed features."
+  ]
+}

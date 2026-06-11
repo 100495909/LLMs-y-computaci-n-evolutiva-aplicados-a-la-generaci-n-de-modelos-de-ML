@@ -1,0 +1,39 @@
+{
+  "interpretation": "Multi-class classification on 3539 samples with 36 numeric features; target is imbalanced (class 2 ~50%, class 0 ~32%, class 1 ~18%). Many features are skewed and have outliers; several low-cardinality columns likely represent encoded categorical variables. No missing values. The dataset suggests that tree-based models and robust preprocessing may help.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard",
+      "minmax"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Consider using quantile_uniform transformation to handle skewness and outliers.",
+    "Try standard or minmax scaling to normalize feature ranges.",
+    "Use ordinal encoding for low-cardinality columns that appear numeric but represent categories.",
+    "Focus on tree-based models (random_forest, xgboost) as they handle outliers and feature interactions well.",
+    "For logistic regression, try balanced class_weight to address class imbalance.",
+    "Use select_k_best feature selection with k=10 to reduce noise from many features.",
+    "Avoid SVM and MLP initially due to sensitivity to scaling and outliers in this dataset."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "interpretation": "Adult census income classification with moderate class imbalance, mixed numeric/categorical features, missing values in 3 columns, high-cardinality categorical (native_country), and skewed numeric features requiring transformation or robust scaling.",
+  "recommended_models": [
+    "logistic_regression",
+    "random_forest",
+    "xgboost"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer median imputation for missing values due to skewed numeric features.",
+    "Use quantile_uniform transformation to reduce skewness in fnlwgt, capital_gain, capital_loss.",
+    "One-hot encode categoricals but consider handling native_country with ordinal encoding or feature selection.",
+    "Explore standard scaling after transformation; minmax may be less robust to outliers.",
+    "Enable class_weight='balanced' for logistic_regression and random_forest to address class imbalance.",
+    "Test select_k_best with k=10 or 'all' to manage high cardinality and feature count.",
+    "Avoid SVM due to sensitivity to scaling and large feature space after one-hot encoding.",
+    "Avoid MLP due to moderate dataset size and risk of overfitting without extensive tuning."
+  ]
+}

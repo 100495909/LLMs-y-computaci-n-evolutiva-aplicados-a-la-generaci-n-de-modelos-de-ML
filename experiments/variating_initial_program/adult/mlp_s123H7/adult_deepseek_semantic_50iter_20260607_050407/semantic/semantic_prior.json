@@ -1,0 +1,35 @@
+{
+  "interpretation": "Binary classification with class imbalance (24% positive), mixed numeric/categorical features, moderate missing values, high cardinality in native_country, and skewed numeric features.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "logistic_regression",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "none"
+    ]
+  },
+  "mutation_guidance": [
+    "Consider using median imputation for robustness to skewed features.",
+    "Apply quantile uniform transformation to handle skewed numeric features.",
+    "Use onehot encoding for categorical features, but consider grouping rare categories in native_country.",
+    "Set class_weight to 'balanced' for models that support it to address imbalance.",
+    "For XGBoost, start with default hyperparameters and tune colsample_bytree and subsample to reduce overfitting."
+  ]
+}

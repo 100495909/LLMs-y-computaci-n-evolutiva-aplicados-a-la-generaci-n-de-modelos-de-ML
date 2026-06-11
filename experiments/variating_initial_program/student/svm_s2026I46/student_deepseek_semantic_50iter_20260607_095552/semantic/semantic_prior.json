@@ -1,0 +1,36 @@
+{
+  "interpretation": "Multiclass classification with 36 numeric features, moderate class imbalance, many skewed features, and potential outliers. No missing values.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try quantile_uniform transformation to reduce skew and handle outliers",
+    "Use standard scaler to normalize numeric features",
+    "Consider select_k_best with k=10 or 20 to reduce noise from many features",
+    "Try class_weight='balanced' for logistic_regression or random_forest to handle imbalance",
+    "Avoid mlp due to limited architecture options and potential overfitting with 36 features",
+    "For xgboost, start with moderate depth (5) and learning rate (0.1)"
+  ]
+}

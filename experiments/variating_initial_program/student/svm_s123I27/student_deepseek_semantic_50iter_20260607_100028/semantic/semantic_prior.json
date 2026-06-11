@@ -1,0 +1,40 @@
+{
+  "interpretation": "Multi-class classification with 36 numeric features (some encoded categoricals), moderate imbalance, many skewed features and outliers. No missing values.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "mlp",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean",
+      "median"
+    ],
+    "scaler": [
+      "standard",
+      "minmax"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform",
+      "polynomial_features"
+    ],
+    "feature_selection": [
+      "select_k_best",
+      "none"
+    ]
+  },
+  "mutation_guidance": [
+    "Try quantile_uniform transformation to reduce skew and handle outliers.",
+    "Use select_k_best with k=10 to reduce noise from many features.",
+    "For tree models, consider balanced class_weight to address imbalance.",
+    "For logistic regression, try scaling and balanced class_weight.",
+    "Avoid MLP and SVM due to many skewed features and outliers without heavy preprocessing."
+  ]
+}

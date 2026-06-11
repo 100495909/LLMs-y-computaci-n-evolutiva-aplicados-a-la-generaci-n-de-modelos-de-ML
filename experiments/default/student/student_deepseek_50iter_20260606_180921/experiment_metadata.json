@@ -1,0 +1,39 @@
+{
+  "dataset": {
+    "dataset": "student",
+    "target": "Target",
+    "source": "data/student_dropout.csv",
+    "n_samples": 4424,
+    "n_features": 36
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "n_train_samples": 3539,
+    "n_test_samples": 885
+  },
+  "config": "evolve\\configs\\config.deepseek.yaml",
+  "effective_config": "evolve\\configs\\config.deepseek.yaml",
+  "semantic": false,
+  "iterations": 50,
+  "output_dir": "experiments\\default\\student\\student_deepseek_50iter_20260606_180921",
+  "created_at": "2026-06-06T18:09:21",
+  "duration_seconds": 314.57972619999964,
+  "duration": "5m 14.58s",
+  "train_metrics": {
+    "combined_score": 0.6836764249321529,
+    "accuracy": 0.7242102781706742,
+    "accuracy_std": 0.013113992511087247,
+    "balanced_accuracy": 0.6836764249321529,
+    "balanced_accuracy_std": 0.012112866113424683,
+    "valid_pipeline": 1.0,
+    "model_id": 1.0,
+    "n_samples": 3539,
+    "n_features": 36
+  },
+  "test_metrics": {
+    "test_accuracy": 0.7152542372881356,
+    "test_balanced_accuracy": 0.6791568014192327
+  }
+}

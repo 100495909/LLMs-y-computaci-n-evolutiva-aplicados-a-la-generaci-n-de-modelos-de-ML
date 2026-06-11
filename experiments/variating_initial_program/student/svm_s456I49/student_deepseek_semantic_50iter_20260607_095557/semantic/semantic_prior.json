@@ -1,0 +1,35 @@
+{
+  "interpretation": "Multiclass classification (3 classes) with all numeric features, many encoded categoricals, moderate skew and outliers. No missing values.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models for handling skewed features and outliers.",
+    "Use quantile uniform transformation to reduce skew and outlier impact.",
+    "Use ordinal encoding for the many low-cardinality numeric features that are actually categorical.",
+    "Enable select_k_best with k=10 to reduce overfitting from 36 features.",
+    "Consider balanced class_weight for logistic_regression and random_forest to handle class imbalance.",
+    "For xgboost, try subsample=0.8 and colsample_bytree=0.8 to regularize.",
+    "For svm, use rbf kernel with scaled features and balanced class_weight."
+  ]
+}

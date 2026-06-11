@@ -1,0 +1,35 @@
+{
+  "interpretation": "The dataset has a mix of numeric and categorical features, moderate class imbalance, some missing values, skewed numeric features, and one high-cardinality categorical column. Models that handle non-linear interactions and imbalanced classes are recommended.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest",
+    "svm"
+  ],
+  "discouraged_models": [
+    "logistic_regression"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try using quantile_uniform transformation on skewed numeric features like fnlwgt, capital_gain, capital_loss.",
+    "For the high-cardinality feature native_country, consider ordinal encoding to avoid explosion of onehot columns.",
+    "Use class_weight='balanced' in models to address class imbalance.",
+    "Feature selection with k=10 may help reduce noise from high-cardinality categories.",
+    "Start with median imputation for missing values in workclass, occupation, and native_country."
+  ]
+}

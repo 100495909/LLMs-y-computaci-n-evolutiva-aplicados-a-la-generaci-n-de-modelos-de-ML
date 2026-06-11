@@ -1,0 +1,38 @@
+{
+  "interpretation": "Multiclass classification with moderate class imbalance and all numeric features, many with high skew and outliers.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "mlp",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Consider quantile_uniform transformation to handle skew and outliers.",
+    "Use median imputation for robustness.",
+    "Standard scaler is preferred due to outliers.",
+    "Select k best features to reduce noise from high-cardinality encoded columns.",
+    "Use ordinal encoding since features are numeric-like codes.",
+    "Prefer tree-based models (random_forest, xgboost) for robustness to outliers.",
+    "Consider balanced class_weight for logistic_regression and svm if used."
+  ]
+}

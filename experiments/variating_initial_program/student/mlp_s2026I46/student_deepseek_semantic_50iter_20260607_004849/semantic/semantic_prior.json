@@ -1,0 +1,35 @@
+{
+  "interpretation": "The dataset is fully numeric with no missing values, but many features are skewed and contain outliers. The target is multiclass with moderate imbalance. The search space includes tree-based, linear, and boosting models. Preprocessing should focus on scaling and handling skewness.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try quantile_uniform transformation to reduce skewness and outlier impact.",
+    "Use select_k_best with k=10 to reduce dimensionality and focus on informative features.",
+    "Set class_weight='balanced' for logistic_regression or random_forest to handle class imbalance.",
+    "For xgboost, start with max_depth=5 and learning_rate=0.1, then adjust.",
+    "Avoid svm and mlp due to sensitivity to outliers and large feature count."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "dataset": {
+    "dataset": "student",
+    "target": "Target",
+    "source": "data/student_dropout.csv",
+    "n_samples": 4424,
+    "n_features": 36
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "n_train_samples": 3539,
+    "n_test_samples": 885
+  },
+  "config": "evolve\\configs\\config.deepseek.yaml",
+  "effective_config": "experiments\\variating_initial_program\\student\\svm_s2026I46\\student_deepseek_semantic_50iter_20260607_100011\\semantic\\config.semantic.generated.yaml",
+  "semantic": true,
+  "iterations": 50,
+  "output_dir": "experiments\\variating_initial_program\\student\\svm_s2026I46\\student_deepseek_semantic_50iter_20260607_100011",
+  "created_at": "2026-06-07T10:00:15",
+  "duration_seconds": 310.5726996000012,
+  "duration": "5m 10.57s",
+  "train_metrics": {
+    "combined_score": 0.7220757313813473,
+    "accuracy": 0.7544450570965087,
+    "accuracy_std": 0.013156667246788304,
+    "balanced_accuracy": 0.7220757313813473,
+    "balanced_accuracy_std": 0.013423566451031533,
+    "valid_pipeline": 1.0,
+    "model_id": 1.0,
+    "n_samples": 3539,
+    "n_features": 36
+  },
+  "test_metrics": {
+    "test_accuracy": 0.7322033898305085,
+    "test_balanced_accuracy": 0.7084219318395742
+  }
+}

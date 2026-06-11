@@ -1,0 +1,39 @@
+{
+  "dataset": {
+    "dataset": "adult",
+    "target": "target",
+    "source": "data/adult/adult.data",
+    "n_samples": 32561,
+    "n_features": 14
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "n_train_samples": 26048,
+    "n_test_samples": 6513
+  },
+  "config": "evolve\\configs\\config.deepseek.yaml",
+  "effective_config": "evolve\\configs\\config.deepseek.yaml",
+  "semantic": false,
+  "iterations": 50,
+  "output_dir": "experiments\\variating_initial_program\\adult\\mlp_s2026H46\\adult_deepseek_50iter_20260607_003519",
+  "created_at": "2026-06-07T00:35:19",
+  "duration_seconds": 8977.236701399997,
+  "duration": "2h 29m 37.24s",
+  "train_metrics": {
+    "combined_score": 0.82874776534693,
+    "accuracy": 0.8061654695531025,
+    "accuracy_std": 0.004903626780294318,
+    "balanced_accuracy": 0.82874776534693,
+    "balanced_accuracy_std": 0.002877739625018908,
+    "valid_pipeline": 1.0,
+    "model_id": 1.0,
+    "n_samples": 26048,
+    "n_features": 14
+  },
+  "test_metrics": {
+    "test_accuracy": 0.8048518347919545,
+    "test_balanced_accuracy": 0.829239878458967
+  }
+}

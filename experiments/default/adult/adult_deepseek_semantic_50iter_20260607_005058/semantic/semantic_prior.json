@@ -1,0 +1,38 @@
+{
+  "interpretation": "Binary classification with class imbalance, mixed numeric/categorical features, missing values in 3 columns, skewed numeric features, and one high-cardinality categorical feature (native_country with 41 unique values).",
+  "recommended_models": [
+    "xgboost",
+    "random_forest",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try XGBoost with class imbalance handling via scale_pos_weight or sample weights.",
+    "Consider onehot encoding for categorical features with moderate cardinality, but handle native_country with ordinal encoding or feature selection to avoid high dimensionality.",
+    "Apply quantile_uniform transformation to reduce skew in fnlwgt, capital_gain, capital_loss.",
+    "Use median imputation for missing values in occupation, workclass, native_country.",
+    "Select top 10 features with select_k_best to manage dimensionality after onehot encoding.",
+    "For logistic regression, use balanced class_weight and try higher C values.",
+    "Avoid SVM and MLP due to dataset size and mixed feature types; they are less robust to skewed distributions and high cardinality."
+  ]
+}

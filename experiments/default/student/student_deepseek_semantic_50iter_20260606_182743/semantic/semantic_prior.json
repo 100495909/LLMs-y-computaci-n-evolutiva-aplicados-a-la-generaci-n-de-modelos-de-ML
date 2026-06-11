@@ -1,0 +1,38 @@
+{
+  "interpretation": "Multi-class classification (3 classes) with moderate class imbalance and all-numeric features, many with high skew and outliers. No missing values. Recommended to handle outliers and skew.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean"
+    ],
+    "scaler": [
+      "standard",
+      "minmax"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform",
+      "polynomial_features"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Use quantile_uniform transformation to reduce skew and handle outliers.",
+    "Try select_k_best with k between 10 and 'all' to reduce noise.",
+    "Prefer tree-based models (random_forest, xgboost) for robustness to outliers.",
+    "If using logistic_regression, set class_weight='balanced' to handle imbalance.",
+    "Avoid svm and mlp initially due to sensitivity to unscaled/outlier features."
+  ]
+}

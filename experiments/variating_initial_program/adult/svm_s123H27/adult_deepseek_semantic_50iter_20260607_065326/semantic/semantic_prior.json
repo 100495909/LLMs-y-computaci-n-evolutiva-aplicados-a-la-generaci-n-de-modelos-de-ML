@@ -1,0 +1,37 @@
+{
+  "interpretation": "The dataset is a binary classification task with moderate class imbalance (76% vs 24%), 26k samples, 14 features (6 numeric, 8 categorical), and a low global missing rate (~0.9%). Several numeric features are heavily right-skewed, and one categorical feature (native_country) has high cardinality (41 unique values). Outliers are present in hours_per_week and a few other columns. The search space includes linear, tree-based, SVM, MLP, and XGBoost models, with standard preprocessing options.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean"
+    ],
+    "scaler": [
+      "standard",
+      "minmax"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Consider selecting top features to reduce dimensionality from high-cardinality categorical encoding.",
+    "Try quantile_uniform transformation to mitigate skew in capital_gain, capital_loss, and fnlwgt.",
+    "Use class_weight='balanced' for logistic_regression and random_forest to address class imbalance.",
+    "For tree-based models, set max_depth shallow to avoid overfitting on moderate sample size.",
+    "OneHot encoding is preferred for categoricals with low-to-moderate cardinality; ordinal may be explored for high-cardinality native_country."
+  ]
+}

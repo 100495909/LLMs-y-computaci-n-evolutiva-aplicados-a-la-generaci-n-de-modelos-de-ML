@@ -1,0 +1,35 @@
+{
+  "interpretation": "Binary classification dataset with moderate imbalance (24% positive class), mixed numeric and categorical features, some missing values, skewed numeric features, and a high-cardinality categorical feature (native_country).",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try ordinal encoding for high-cardinality 'native_country' to avoid excessive feature expansion.",
+    "Use quantile_uniform transformation on skewed features like capital_gain and capital_loss.",
+    "Consider class_weight='balanced' for logistic_regression or random_forest to handle class imbalance.",
+    "Set feature_selection_k=10 to retain informative features while reducing noise.",
+    "For xgboost, try subsample=0.8 and colsample_bytree=0.8 to prevent overfitting on moderate sample size."
+  ]
+}

@@ -1,0 +1,10 @@
+﻿.\.venv\Scripts\python.exe src/baselines/random_search_baseline.py --dataset adult --evaluations 10 --seed 24 --output-dir experiments/random/adult --create-run-dir
+.\.venv\Scripts\python.exe src/baselines/random_search_baseline.py --dataset adult --evaluations 10 --seed 321 --output-dir experiments/random/adult --create-run-dir
+.\.venv\Scripts\python.exe src/baselines/random_search_baseline.py --dataset adult --evaluations 10 --seed 6202 --output-dir experiments/random/adult --create-run-dir
+.\.venv\Scripts\python.exe src/baselines/random_search_baseline.py --dataset adult --evaluations 10 --seed 654 --output-dir experiments/random/adult --create-run-dir
+.\.venv\Scripts\python.exe src/baselines/random_search_baseline.py --dataset adult --evaluations 10 --seed 987 --output-dir experiments/random/adult --create-run-dir
+.\.venv\Scripts\python.exe src/baselines/random_search_baseline.py --dataset adult --evaluations 50 --seed 123 --output-dir experiments/random/adult --create-run-dir
+.\.venv\Scripts\python.exe src/baselines/random_search_baseline.py --dataset adult --evaluations 50 --seed 2026 --output-dir experiments/random/adult --create-run-dir
+.\.venv\Scripts\python.exe src/baselines/random_search_baseline.py --dataset adult --evaluations 50 --seed 42 --output-dir experiments/random/adult --create-run-dir
+.\.venv\Scripts\python.exe src/baselines/random_search_baseline.py --dataset adult --evaluations 50 --seed 456 --output-dir experiments/random/adult --create-run-dir
+.\.venv\Scripts\python.exe src/baselines/random_search_baseline.py --dataset adult --evaluations 50 --seed 789 --output-dir experiments/random/adult --create-run-dir

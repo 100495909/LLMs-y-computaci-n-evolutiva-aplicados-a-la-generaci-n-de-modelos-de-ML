@@ -1,0 +1,34 @@
+{
+  "interpretation": "The dataset is a binary classification task with moderate class imbalance (76%-24%), contains mixed numeric and high-cardinality categorical features, and has missing values in a few columns. Several numeric features are highly skewed, and there are potential outliers. The search space includes tree-based, linear, and neural models.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models (xgboost, random_forest) for mixed data types and robustness to outliers.",
+    "Use median imputation for skewed numeric features with missing values.",
+    "Apply quantile_uniform transformation to reduce skewness in fnlwgt, capital_gain, capital_loss.",
+    "Use ordinal encoding for high-cardinality categorical (native_country) and standard scaler for numeric features.",
+    "Consider class_weight='balanced' for logistic_regression or random_forest to handle imbalance."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "interpretation": "Multi-class classification with all-numeric features, moderate imbalance, outliers, and skew.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost"
+  ],
+  "discouraged_models": [
+    "logistic_regression",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Use median imputation for robustness to outliers.",
+    "Standard scaling is recommended due to varying numeric scales.",
+    "Quantile uniform transformation can reduce skewness.",
+    "Feature selection may help with many features; try k between 5 and 10.",
+    "Prefer tree-based models (Random Forest, XGBoost) for non-linear relationships and outliers.",
+    "Consider balanced class weights to handle class imbalance."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "interpretation": "Multiclass classification on numeric features with class imbalance and skewed distributions.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Use median imputation to handle skewed numeric features",
+    "Apply quantile uniform transformation to reduce skew for many features",
+    "Standard scaling is recommended for SVM and MLP if used, but consider robust alternatives if available",
+    "Set class_weight to 'balanced' for logistic regression and random forest to address class imbalance",
+    "Select k=10 or 'all' features to retain sufficient information"
+  ]
+}

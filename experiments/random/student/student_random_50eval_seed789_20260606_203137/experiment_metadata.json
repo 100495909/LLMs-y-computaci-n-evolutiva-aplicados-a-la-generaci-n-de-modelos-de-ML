@@ -1,0 +1,53 @@
+{
+  "method": "random_search",
+  "dataset": {
+    "dataset": "student",
+    "target": "Target",
+    "source": "data/student_dropout.csv",
+    "n_samples": 4424,
+    "n_features": 36
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "n_train_samples": 3539,
+    "n_test_samples": 885
+  },
+  "config": null,
+  "iterations": 50,
+  "evaluations": 50,
+  "seed": 789,
+  "timeout_seconds": 180,
+  "output_dir": "experiments\\random\\student\\student_random_50eval_seed789_20260606_203137",
+  "created_at": "2026-06-06T20:31:37",
+  "duration_seconds": 1299.1518758999991,
+  "duration": "21m 39.15s",
+  "train_metrics": {
+    "combined_score": 0.7190595549227812,
+    "accuracy": 0.7513345160181878,
+    "accuracy_std": 0.01555650722414357,
+    "balanced_accuracy": 0.7190595549227812,
+    "balanced_accuracy_std": 0.018186496870832857
+  },
+  "best_config": {
+    "imputer": "median",
+    "scaler": "standard",
+    "encoder": "ordinal",
+    "transformation": "quantile_uniform",
+    "feature_selection": "none",
+    "feature_selection_k": "all",
+    "model": "random_forest",
+    "params": {
+      "n_estimators": 50,
+      "max_depth": 10,
+      "min_samples_split": 2,
+      "min_samples_leaf": 4,
+      "class_weight": "balanced"
+    }
+  },
+  "test_metrics": {
+    "test_accuracy": 0.7389830508474576,
+    "test_balanced_accuracy": 0.7116045304716735
+  }
+}

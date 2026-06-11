@@ -1,0 +1,37 @@
+{
+  "interpretation": "Adult dataset is a binary classification task with moderate imbalance (75.9% vs 24.1%), 14 features (6 numeric, 8 categorical), mild missing values (0.9%), skewed numeric features (fnlwgt, capital_gain, capital_loss), and a high-cardinality categorical feature (native_country with 41 unique values). The target likely predicts income >50K.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try quantile_uniform transformation on skewed numeric features to reduce skew.",
+    "Use median imputation for missing values in workclass and occupation.",
+    "Consider select_k_best with k=10 to reduce dimensionality from high-cardinality encoding.",
+    "For xgboost, start with default hyperparameters and tune max_depth and learning_rate.",
+    "For logistic_regression, use class_weight='balanced' to handle class imbalance.",
+    "Avoid svm and mlp due to dataset size and feature complexity."
+  ]
+}

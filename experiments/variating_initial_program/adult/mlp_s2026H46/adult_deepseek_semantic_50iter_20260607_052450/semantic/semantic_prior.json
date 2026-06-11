@@ -1,0 +1,36 @@
+{
+  "interpretation": "Adult income dataset: binary classification with 76% majority class, 8 categorical features (including one high-cardinality), 6 numeric features with skew and outliers, and minor missing values.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models for mixed data and class imbalance.",
+    "Use quantile_uniform transformation to handle skewed numeric features.",
+    "Apply median imputation to reduce outlier influence.",
+    "Consider onehot encoding for categorical features, but beware of high cardinality in native_country.",
+    "Use select_k_best feature selection to reduce dimensionality after onehot encoding."
+  ]
+}

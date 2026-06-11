@@ -1,0 +1,90 @@
+{
+  "dataset": "adult",
+  "target": "target",
+  "n_samples": 26048,
+  "n_features": 14,
+  "feature_types": {
+    "numeric": 6,
+    "categorical": 8
+  },
+  "numeric_columns": [
+    "age",
+    "fnlwgt",
+    "education_num",
+    "capital_gain",
+    "capital_loss",
+    "hours_per_week"
+  ],
+  "categorical_columns": [
+    "workclass",
+    "education",
+    "marital_status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native_country"
+  ],
+  "class_balance": {
+    "0": {
+      "count": 19775,
+      "rate": 0.7592
+    },
+    "1": {
+      "count": 6273,
+      "rate": 0.2408
+    }
+  },
+  "missing_values": {
+    "global_rate": 0.0094,
+    "columns": {
+      "occupation": 0.0568,
+      "workclass": 0.0565,
+      "native_country": 0.0176
+    }
+  },
+  "categorical_cardinality": {
+    "workclass": 8,
+    "education": 16,
+    "marital_status": 7,
+    "occupation": 14,
+    "relationship": 6,
+    "race": 5,
+    "sex": 2,
+    "native_country": 41
+  },
+  "high_cardinality_categorical_features": [
+    {
+      "column": "native_country",
+      "unique_values": 41,
+      "unique_rate": 0.0016
+    }
+  ],
+  "numeric_skew": {
+    "age": 0.5602,
+    "fnlwgt": 1.4515,
+    "education_num": -0.326,
+    "capital_gain": 12.0804,
+    "capital_loss": 4.5945,
+    "hours_per_week": 0.2525
+  },
+  "skewed_numeric_features": [
+    "fnlwgt",
+    "capital_gain",
+    "capital_loss"
+  ],
+  "possible_outlier_features": [
+    {
+      "column": "hours_per_week",
+      "outlier_rate": 0.2774
+    },
+    {
+      "column": "education_num",
+      "outlier_rate": 0.038
+    },
+    {
+      "column": "fnlwgt",
+      "outlier_rate": 0.0299
+    }
+  ]
+}

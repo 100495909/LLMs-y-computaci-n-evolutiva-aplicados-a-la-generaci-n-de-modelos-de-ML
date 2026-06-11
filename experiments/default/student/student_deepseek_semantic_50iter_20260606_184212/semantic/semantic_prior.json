@@ -1,0 +1,39 @@
+{
+  "interpretation": "Multiclass classification with 3 imbalanced classes, all-numeric features with many skewed and some outlier-prone columns, no missing values, and many low-cardinality columns that appear to be encoded categoricals.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "mlp",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models for robustness to skewed features and outliers.",
+    "Use quantile uniform transformation to handle skewed numeric features.",
+    "Use median imputation if needed (though no missing values present).",
+    "Standard scaling is suitable for logistic regression and SVM if tried.",
+    "Select top k features to reduce noise from many low-cardinality columns.",
+    "Consider balanced class weights for logistic regression and random forest.",
+    "MLP may struggle with moderate sample size and many skewed features.",
+    "SVM may be sensitive to outliers; consider only after robust preprocessing."
+  ]
+}

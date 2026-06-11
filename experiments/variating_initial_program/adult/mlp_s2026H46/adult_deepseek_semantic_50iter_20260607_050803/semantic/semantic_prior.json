@@ -1,0 +1,38 @@
+{
+  "interpretation": "Adult dataset: binary classification with moderate class imbalance (76/24), mix of numeric and categorical features, some high-cardinality categoricals (native_country with 41 unique values), missing values in 3 columns, skewed numeric features (capital_gain, capital_loss, fnlwgt), and possible outliers in hours_per_week.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Use median imputation for skewed features like capital_gain and capital_loss.",
+    "Apply quantile_uniform transformation to reduce skewness in numeric features.",
+    "Use onehot encoding for categorical features except consider ordinal for low-cardinality ordered features.",
+    "Set class_weight to 'balanced' to handle class imbalance.",
+    "Use select_k_best with k=10 to reduce dimensionality from high-cardinality onehot encoding.",
+    "Prefer tree-based models (random_forest, xgboost) for mixed data types and robustness to outliers.",
+    "Discourage MLP due to high-cardinality categoricals and missing values requiring more preprocessing.",
+    "For logistic_regression, use standard scaler and try C=1.0 for regularized linear model."
+  ]
+}

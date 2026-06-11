@@ -1,0 +1,36 @@
+{
+  "interpretation": "Adult dataset with moderate imbalance (76%/24%), mixed numeric/categorical features, moderate missing values, and skewed numeric features. High cardinality in native_country (41 categories).",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models for handling mixed data types and outliers",
+    "Use quantile_uniform transformation to reduce skew in fnlwgt, capital_gain, capital_loss",
+    "Apply feature selection to handle high-cardinality categorical features",
+    "Consider balanced class_weight for logistic_regression and random_forest to address imbalance",
+    "SVM and MLP may struggle with high cardinality and outliers without extensive tuning"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "interpretation": "Multiclass classification with all-numeric features, moderate class imbalance, many skewed and outlier-prone columns, and several binary/low-cardinality features that are likely encoded categoricals.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "mlp",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean"
+    ],
+    "scaler": [
+      "standard",
+      "minmax"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform",
+      "none"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try quantile_uniform transformation to reduce skew and handle outliers.",
+    "Use ordinal encoder for low-cardinality features that are likely encoded categoricals.",
+    "Consider standard scaling before logistic regression or SVM.",
+    "Try select_k_best with k=10 to reduce noise from high-cardinality features.",
+    "For tree-based models, use min_samples_leaf=4 to handle outliers.",
+    "Use class_weight='balanced' for logistic_regression and random_forest to address class imbalance."
+  ]
+}

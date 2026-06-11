@@ -1,0 +1,37 @@
+{
+  "interpretation": "Adult dataset: binary classification with class imbalance (76%/24%), moderate missing values in 3 categorical columns, skewed numeric features, and one high-cardinality categorical (native_country with 41 unique values). Prefer models robust to imbalance and skewed data, with careful encoding and scaling.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard",
+      "minmax"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "none"
+    ]
+  },
+  "mutation_guidance": [
+    "Use median imputation for robustness to skewed distributions.",
+    "Apply quantile_uniform transformation to reduce skew in capital_gain, capital_loss, and fnlwgt.",
+    "Use onehot encoding for categorical features but consider handling high-cardinality native_country separately.",
+    "Set class_weight='balanced' in tree models or use scale_pos_weight in XGBoost to address class imbalance.",
+    "Avoid SVM and MLP due to sensitivity to scaling and high cardinality; if used, ensure proper scaling and consider dimensionality reduction."
+  ]
+}

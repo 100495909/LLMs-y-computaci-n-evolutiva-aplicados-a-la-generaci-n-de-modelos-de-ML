@@ -1,0 +1,35 @@
+{
+  "interpretation": "Multi-class classification with all numeric features, moderate class imbalance, many skewed features, and potential outliers. No missing values.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "none"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models for robustness to skewed features and outliers.",
+    "Consider quantile_uniform transformation to normalize skewed distributions.",
+    "Standard scaling recommended for distance-based models like SVM and MLP if used.",
+    "Avoid onehot encoding as there are no categorical features; ordinal is safe.",
+    "Try class_weight='balanced' for logistic_regression and random_forest to handle imbalance.",
+    "XGBoost can handle outliers and skewed data well without extensive preprocessing."
+  ]
+}

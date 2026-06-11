@@ -1,0 +1,36 @@
+{
+  "interpretation": "Adult dataset has 26k samples, 14 features (6 numeric, 8 categorical), mild class imbalance (76/24), low missing values (0.9%), skewed numeric features, and a high-cardinality categorical (native_country).",
+  "recommended_models": [
+    "logistic_regression",
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try ordinal encoder for high-cardinality native_country to avoid explosion of features.",
+    "Use quantile_uniform transformation on skewed numeric features (fnlwgt, capital_gain, capital_loss).",
+    "Set class_weight='balanced' for logistic_regression and random_forest to handle imbalance.",
+    "For xgboost, tune scale_pos_weight or subsample to manage imbalance.",
+    "Consider select_k_best with k=10 to reduce noise from many categorical features."
+  ]
+}

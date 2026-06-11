@@ -1,0 +1,51 @@
+{
+  "method": "random_search",
+  "dataset": {
+    "dataset": "adult",
+    "target": "target",
+    "source": "data/adult/adult.data",
+    "n_samples": 32561,
+    "n_features": 14
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "n_train_samples": 26048,
+    "n_test_samples": 6513
+  },
+  "config": null,
+  "iterations": 50,
+  "evaluations": 50,
+  "seed": 456,
+  "timeout_seconds": 180,
+  "output_dir": "experiments\\random\\adult\\adult_random_50eval_seed456_20260607_033849",
+  "created_at": "2026-06-07T03:38:49",
+  "duration_seconds": 1722.6259246000045,
+  "duration": "28m 42.63s",
+  "train_metrics": {
+    "combined_score": 0.8265695955343514,
+    "accuracy": 0.8126921919061539,
+    "accuracy_std": 0.005721692500908162,
+    "balanced_accuracy": 0.8265695955343514,
+    "balanced_accuracy_std": 0.005783123102490753
+  },
+  "best_config": {
+    "imputer": "mean",
+    "scaler": "standard",
+    "encoder": "onehot",
+    "transformation": "polynomial_features",
+    "feature_selection": "none",
+    "feature_selection_k": 3,
+    "model": "logistic_regression",
+    "params": {
+      "C": 0.1,
+      "max_iter": 1000,
+      "class_weight": "balanced"
+    }
+  },
+  "test_metrics": {
+    "test_accuracy": 0.811761093198219,
+    "test_balanced_accuracy": 0.8283457961040837
+  }
+}

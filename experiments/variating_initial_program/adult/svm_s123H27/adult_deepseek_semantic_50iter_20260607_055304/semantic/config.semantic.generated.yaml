@@ -1,0 +1,200 @@
+max_iterations: 50
+checkpoint_interval: 5
+log_level: "INFO"
+random_seed: 42
+diff_based_evolution: false
+max_code_length: 4000
+
+llm:
+  api_base: "https://api.deepseek.com/v1"
+  api_key: ${DEEPSEEK_API_KEY}
+  models:
+    - name: "deepseek-chat"
+      weight: 1.0
+  temperature: 0.7
+  max_tokens: 1200
+  timeout: 120
+
+database:
+  population_size: 20
+  archive_size: 32
+  num_islands: 2
+  feature_dimensions:
+    - "model_id"
+    - "diversity"
+    - "balanced_accuracy"
+  feature_bins: 5
+
+evaluator:
+  timeout: 180
+  max_retries: 1
+  cascade_evaluation: false
+  parallel_evaluations: 1
+
+prompt:
+  system_message: |
+    You are evolving machine learning pipeline configurations for an AutoML experiment.
+    Modify only the code inside the EVOLVE block.
+    The candidate program must define get_pipeline_config().
+    Return a Python dictionary with these keys: imputer, scaler, encoder, transformation, feature_selection, feature_selection_k, model, params.
+    Use only values from this search space:
+    - imputer: mean, median
+    - scaler: none, standard, minmax
+    - encoder: onehot, ordinal
+    - transformation: none, polynomial_features, quantile_uniform
+    - feature_selection: none, select_k_best
+    - feature_selection_k: 3, 5, 10, all
+    - model logistic_regression params: C in [0.01, 0.1, 1.0, 10.0, 100.0], max_iter in [300, 500, 1000], class_weight in [None, balanced]
+    - model random_forest params: n_estimators in [50, 100, 200, 300], max_depth in [None, 3, 5, 10, 20], min_samples_split in [2, 5, 10], min_samples_leaf in [1, 2, 4], class_weight in [None, balanced]
+    - model svm params: C in [0.01, 0.1, 1.0, 10.0, 100.0], kernel in [linear, rbf], gamma in [scale, auto], class_weight in [None, balanced]
+    - model mlp params: hidden_layer_sizes in [(50,), (100,), (50, 50), (100, 50)], activation in [relu, tanh], alpha in [0.0001, 0.001, 0.01], learning_rate_init in [0.001, 0.01], max_iter in [300, 500]
+    - model xgboost params: n_estimators in [50, 100, 200, 300], max_depth in [3, 5, 7], learning_rate in [0.01, 0.05, 0.1, 0.2], subsample in [0.8, 1.0], colsample_bytree in [0.8, 1.0]
+    The evaluator uses a fixed dataset, split, metric, and validation code. Do not try to change them.
+    Balance improvement and diversity. Prefer refining high-performing configurations, but avoid returning an identical or near-identical configuration when recent candidates are very similar.
+
+    Additional dataset context for this run:
+    The following profile was computed deterministically before evolution. Use it as guidance when mutating pipeline configurations, while still respecting the allowed search space exactly.
+
+    Dataset profile:
+    {
+      "dataset": "adult",
+      "target": "target",
+      "n_samples": 26048,
+      "n_features": 14,
+      "feature_types": {
+        "numeric": 6,
+        "categorical": 8
+      },
+      "numeric_columns": [
+        "age",
+        "fnlwgt",
+        "education_num",
+        "capital_gain",
+        "capital_loss",
+        "hours_per_week"
+      ],
+      "categorical_columns": [
+        "workclass",
+        "education",
+        "marital_status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "native_country"
+      ],
+      "class_balance": {
+        "0": {
+          "count": 19775,
+          "rate": 0.7592
+        },
+        "1": {
+          "count": 6273,
+          "rate": 0.2408
+        }
+      },
+      "missing_values": {
+        "global_rate": 0.0094,
+        "columns": {
+          "occupation": 0.0568,
+          "workclass": 0.0565,
+          "native_country": 0.0176
+        }
+      },
+      "categorical_cardinality": {
+        "workclass": 8,
+        "education": 16,
+        "marital_status": 7,
+        "occupation": 14,
+        "relationship": 6,
+        "race": 5,
+        "sex": 2,
+        "native_country": 41
+      },
+      "high_cardinality_categorical_features": [
+        {
+          "column": "native_country",
+          "unique_values": 41,
+          "unique_rate": 0.0016
+        }
+      ],
+      "numeric_skew": {
+        "age": 0.5602,
+        "fnlwgt": 1.4515,
+        "education_num": -0.326,
+        "capital_gain": 12.0804,
+        "capital_loss": 4.5945,
+        "hours_per_week": 0.2525
+      },
+      "skewed_numeric_features": [
+        "fnlwgt",
+        "capital_gain",
+        "capital_loss"
+      ],
+      "possible_outlier_features": [
+        {
+          "column": "hours_per_week",
+          "outlier_rate": 0.2774
+        },
+        {
+          "column": "education_num",
+          "outlier_rate": 0.038
+        },
+        {
+          "column": "fnlwgt",
+          "outlier_rate": 0.0299
+        }
+      ]
+    }
+
+    Semantic prior inferred from the dataset profile:
+    {
+      "interpretation": "The adult dataset has a mix of numeric and categorical features with moderate missing values and high cardinality in 'native_country'. The target is imbalanced (76% vs 24%). Numeric features show skewness and potential outliers. Recommended models should handle non-linearity and feature diversity.",
+      "recommended_models": [
+        "random_forest",
+        "xgboost"
+      ],
+      "discouraged_models": [
+        "svm"
+      ],
+      "recommended_preprocessing": {
+        "imputer": [
+          "median"
+        ],
+        "scaler": [
+          "standard"
+        ],
+        "encoder": [
+          "onehot"
+        ],
+        "transformation": [
+          "quantile_uniform"
+        ],
+        "feature_selection": [
+          "select_k_best"
+        ]
+      },
+      "mutation_guidance": [
+        "Prefer ensemble models for robustness to outliers and skew.",
+        "Use median imputation for skewed numeric features.",
+        "Apply quantile uniform transformation to reduce skew.",
+        "Use onehot encoding for categorical features with manageable cardinality.",
+        "Consider class_weight='balanced' for models to handle imbalance.",
+        "Experiment with feature selection to reduce impact of high cardinality.",
+        "Avoid SVM due to scaling sensitivity and class imbalance."
+      ]
+    }
+
+    Use the semantic prior to make more informed mutations, but keep exploring alternative valid configurations when previous results suggest they may improve balanced_accuracy.
+  num_top_programs: 2
+  num_diverse_programs: 5
+
+
+evolution_trace:
+  enabled: true
+  format: "jsonl"
+  include_code: true
+  include_prompts: true
+  output_path: null
+  buffer_size: 1
+  compress: false

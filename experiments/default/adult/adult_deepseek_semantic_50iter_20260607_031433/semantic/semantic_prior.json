@@ -1,0 +1,38 @@
+{
+  "interpretation": "The Adult dataset is a binary classification task with moderate class imbalance (24% positive), mixed numeric and categorical features, some missing values, high cardinality in native_country, and skewed numeric features. Outliers exist in hours_per_week and other columns.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "mlp",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Use median imputation for skewed numeric features.",
+    "Apply quantile_uniform transformation to handle skewness and outliers.",
+    "Use onehot encoding for categorical features, but consider ordinal for high-cardinality native_country.",
+    "Enable select_k_best with k=10 to reduce dimensionality from many categorical features.",
+    "Try balanced class_weight for logistic_regression and random_forest to address class imbalance.",
+    "Prefer xgboost with default subsample/colsample and moderate max_depth to handle outliers.",
+    "Avoid SVM and MLP due to sensitivity to skewed features and categorical cardinality."
+  ]
+}

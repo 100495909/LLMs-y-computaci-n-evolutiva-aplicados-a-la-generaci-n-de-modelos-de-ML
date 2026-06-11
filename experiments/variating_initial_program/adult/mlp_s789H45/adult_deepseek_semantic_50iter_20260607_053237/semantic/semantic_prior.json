@@ -1,0 +1,36 @@
+{
+  "interpretation": "Adult dataset with moderate class imbalance, mixed numeric and categorical features, some skewed numerics, and a high-cardinality categorical column.",
+  "recommended_models": [
+    "logistic_regression",
+    "random_forest",
+    "xgboost"
+  ],
+  "discouraged_models": [
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Try median imputation for robustness to skewed features.",
+    "Apply quantile_uniform transformation to reduce skew on capital_gain, capital_loss, fnlwgt.",
+    "Use onehot encoding for categoricals, but consider ordinal for native_country due to high cardinality.",
+    "Consider select_k_best with k=10 to reduce dimensionality and ignore high-cardinality noise.",
+    "Start with logistic regression or xgboost; consider balanced class_weight for logistic regression.",
+    "Avoid SVM due to moderate sample size and mixed feature types; it may be slow and sensitive to scaling."
+  ]
+}

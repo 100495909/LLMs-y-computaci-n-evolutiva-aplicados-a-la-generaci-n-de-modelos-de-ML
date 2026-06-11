@@ -1,0 +1,281 @@
+2026-06-07 03:05:15,412 - openevolve.controller - INFO - Logging to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\logs\openevolve_20260607_030515.log
+2026-06-07 03:05:15,412 - openevolve.controller - INFO - Set random seed to 42 for reproducibility
+2026-06-07 03:05:15,623 - openevolve.llm.openai - INFO - Initialized OpenAI LLM with model: deepseek-chat
+2026-06-07 03:05:15,623 - openevolve.llm.ensemble - INFO - Initialized LLM ensemble with models: deepseek-chat (weight: 1.00)
+2026-06-07 03:05:15,812 - openevolve.prompt.sampler - INFO - Initialized prompt sampler
+2026-06-07 03:05:15,825 - openevolve.prompt.sampler - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-06-07 03:05:15,825 - openevolve.database - INFO - Initialized program database with 0 programs
+2026-06-07 03:05:15,825 - openevolve.evaluator - INFO - Successfully loaded evaluation function from evolve/evaluator.py
+2026-06-07 03:05:15,828 - openevolve.evaluator - INFO - Initialized evaluator with evolve/evaluator.py
+2026-06-07 03:05:15,828 - openevolve.controller - INFO - Initialized OpenEvolve with experiments/variating_initial_program/adult/mlp_s789H45/initial_program.py
+2026-06-07 03:05:15,828 - openevolve.evolution_trace - INFO - Evolution tracer initialized: experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\evolution_trace.jsonl
+2026-06-07 03:05:15,828 - openevolve.controller - INFO - Evolution tracing enabled: experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\evolution_trace.jsonl
+2026-06-07 03:05:15,828 - openevolve.controller - INFO - Adding initial program to database
+2026-06-07 03:05:23,369 - openevolve.evaluator - INFO - Evaluated program e4d3513f-44d6-4d35-bd59-d1115a709261 in 7.54s: combined_score=0.5000, accuracy=0.7592, accuracy_std=0.0001, balanced_accuracy=0.5000, balanced_accuracy_std=0.0000, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:05:23,385 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 2, 'diversity': 0, 'balanced_accuracy': 2}
+2026-06-07 03:05:23,386 - openevolve.process_parallel - INFO - Initialized process parallel controller with 1 workers
+2026-06-07 03:05:23,386 - openevolve.process_parallel - INFO - Set max None tasks per child
+2026-06-07 03:05:23,386 - openevolve.process_parallel - INFO - Started process pool with 1 processes
+2026-06-07 03:05:23,386 - openevolve.controller - INFO - Using island-based evolution with 2 islands
+2026-06-07 03:05:23,386 - openevolve.database - INFO - Island Status:
+2026-06-07 03:05:23,386 - openevolve.database - INFO -  * Island 0: 1 programs, best=0.5000, avg=0.5000, diversity=0.00, gen=0 (best: e4d3513f-44d6-4d35-bd59-d1115a709261)
+2026-06-07 03:05:23,386 - openevolve.database - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-06-07 03:05:23,386 - openevolve.process_parallel - INFO - Starting process-based evolution from iteration 1 for 50 iterations (total: 51)
+2026-06-07 03:05:23,481 - openevolve.process_parallel - INFO - Early stopping disabled
+2026-06-07 03:07:00,245 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 2, 'diversity': 2, 'balanced_accuracy': 4}
+2026-06-07 03:07:00,245 - openevolve.process_parallel - INFO - Iteration 1: Program 45361018-c837-4c16-9b0b-11ad6a5c68a6 (parent: e4d3513f-44d6-4d35-bd59-d1115a709261) completed in 94.23s
+2026-06-07 03:07:00,245 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7584, accuracy=0.8457, accuracy_std=0.0028, balanced_accuracy=0.7584, balanced_accuracy_std=0.0096, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:08:29,231 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 2, 'diversity': 2, 'balanced_accuracy': 4}
+2026-06-07 03:08:29,231 - openevolve.process_parallel - INFO - Iteration 2: Program 06db34b8-4732-41e1-abec-44d56279aada (parent: e4d3513f-44d6-4d35-bd59-d1115a709261) completed in 88.98s
+2026-06-07 03:08:29,231 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7584, accuracy=0.8457, accuracy_std=0.0028, balanced_accuracy=0.7584, balanced_accuracy_std=0.0096, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:09:57,448 - openevolve.process_parallel - INFO - Iteration 3: Program 32f60565-8c63-4c9c-8005-ad814e3f8444 (parent: e4d3513f-44d6-4d35-bd59-d1115a709261) completed in 88.22s
+2026-06-07 03:09:57,448 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7584, accuracy=0.8457, accuracy_std=0.0028, balanced_accuracy=0.7584, balanced_accuracy_std=0.0096, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:11:50,825 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 2, 'diversity': 0, 'balanced_accuracy': 4}
+2026-06-07 03:11:50,825 - openevolve.process_parallel - INFO - Iteration 4: Program 9d690ace-0c0d-4567-b380-614c79096962 (parent: 06db34b8-4732-41e1-abec-44d56279aada) completed in 113.38s
+2026-06-07 03:11:50,825 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7391, accuracy=0.8360, accuracy_std=0.0054, balanced_accuracy=0.7391, balanced_accuracy_std=0.0132, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:13:11,413 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 2, 'diversity': 0, 'balanced_accuracy': 4}
+2026-06-07 03:13:11,413 - openevolve.process_parallel - INFO - Iteration 5: Program f81809fd-0934-4e1d-99c7-e310174ab083 (parent: e4d3513f-44d6-4d35-bd59-d1115a709261) completed in 80.59s
+2026-06-07 03:13:11,413 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7607, accuracy=0.8512, accuracy_std=0.0054, balanced_accuracy=0.7607, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:13:11,413 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 5
+2026-06-07 03:13:11,413 - openevolve.database - INFO - Island Status:
+2026-06-07 03:13:11,413 - openevolve.database - INFO -  * Island 0: 4 programs, best=0.7607, avg=0.6944, diversity=15.70, gen=3 (best: f81809fd-0934-4e1d-99c7-e310174ab083)
+2026-06-07 03:13:11,413 - openevolve.database - INFO -    Island 1: 2 programs, best=0.7584, avg=0.7487, diversity=0.60, gen=2 (best: 06db34b8-4732-41e1-abec-44d56279aada)
+2026-06-07 03:13:11,429 - openevolve.database - INFO - Saved database with 6 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_5
+2026-06-07 03:13:11,429 - openevolve.controller - INFO - Saved best program at checkpoint 5 with metrics: combined_score=0.7607, accuracy=0.8512, accuracy_std=0.0054, balanced_accuracy=0.7607, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:13:11,429 - openevolve.controller - INFO - Saved checkpoint at iteration 5 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_5
+2026-06-07 03:14:40,593 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 2, 'diversity': 4, 'balanced_accuracy': 4}
+2026-06-07 03:14:40,593 - openevolve.process_parallel - INFO - Iteration 6: Program b70a682c-a76e-45d6-85a1-9d4a60fe7c97 (parent: 9d690ace-0c0d-4567-b380-614c79096962) completed in 89.17s
+2026-06-07 03:14:40,593 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7584, accuracy=0.8457, accuracy_std=0.0028, balanced_accuracy=0.7584, balanced_accuracy_std=0.0096, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:15:59,092 - openevolve.process_parallel - INFO - Iteration 7: Program 366b7747-9bc3-4d34-8a2b-c1e8e31f3c7d (parent: 45361018-c837-4c16-9b0b-11ad6a5c68a6) completed in 78.50s
+2026-06-07 03:15:59,092 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7607, accuracy=0.8512, accuracy_std=0.0054, balanced_accuracy=0.7607, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:17:34,840 - openevolve.process_parallel - INFO - Iteration 8: Program e7504fde-954a-4267-b6ef-e25fb4db122c (parent: 9d690ace-0c0d-4567-b380-614c79096962) completed in 95.75s
+2026-06-07 03:17:34,840 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7584, accuracy=0.8457, accuracy_std=0.0028, balanced_accuracy=0.7584, balanced_accuracy_std=0.0096, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:18:54,046 - openevolve.process_parallel - INFO - Iteration 9: Program f811df5f-947c-44ae-a5b1-d7e5cab2c1b0 (parent: 32f60565-8c63-4c9c-8005-ad814e3f8444) completed in 79.21s
+2026-06-07 03:18:54,046 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7607, accuracy=0.8512, accuracy_std=0.0054, balanced_accuracy=0.7607, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:21:13,116 - openevolve.database - INFO - Island 1 MAP-Elites cell improved: {'model_id': 2, 'diversity': 0, 'balanced_accuracy': 4} (fitness: 0.739 -> 0.763)
+2026-06-07 03:21:13,118 - openevolve.process_parallel - INFO - Iteration 10: Program f9cbfb75-3266-4c63-87e7-a6723336ba4d (parent: e7504fde-954a-4267-b6ef-e25fb4db122c) completed in 139.07s
+2026-06-07 03:21:13,118 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:21:13,118 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 10
+2026-06-07 03:21:13,118 - openevolve.database - INFO - Island Status:
+2026-06-07 03:21:13,118 - openevolve.database - INFO -  * Island 0: 6 programs, best=0.7607, avg=0.7165, diversity=10.50, gen=5 (best: f81809fd-0934-4e1d-99c7-e310174ab083)
+2026-06-07 03:21:13,118 - openevolve.database - INFO -    Island 1: 4 programs, best=0.7629, avg=0.7595, diversity=0.30, gen=5 (best: f9cbfb75-3266-4c63-87e7-a6723336ba4d)
+2026-06-07 03:21:13,134 - openevolve.database - INFO - Saved database with 11 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_10
+2026-06-07 03:21:13,134 - openevolve.controller - INFO - Saved best program at checkpoint 10 with metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:21:13,134 - openevolve.controller - INFO - Saved checkpoint at iteration 10 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_10
+2026-06-07 03:22:35,073 - openevolve.process_parallel - INFO - Iteration 11: Program 02b6dbf2-4217-4c9e-8b48-ebb3ed4ea77b (parent: 45361018-c837-4c16-9b0b-11ad6a5c68a6) completed in 81.96s
+2026-06-07 03:22:35,073 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7607, accuracy=0.8512, accuracy_std=0.0054, balanced_accuracy=0.7607, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:24:50,675 - openevolve.process_parallel - INFO - Iteration 12: Program 1bddda48-7761-48a7-b97c-7a4bf4103f21 (parent: b70a682c-a76e-45d6-85a1-9d4a60fe7c97) completed in 135.59s
+2026-06-07 03:24:50,675 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:29:16,792 - openevolve.process_parallel - ERROR - Error processing result from iteration 13: Feature dimension 'model_id' specified in config but not found in program metrics. Available metrics: ['error', 'timeout']. Built-in features: 'complexity', 'diversity', 'score'. Either remove 'model_id' from feature_dimensions or ensure your evaluator returns it.
+2026-06-07 03:31:15,531 - openevolve.process_parallel - INFO - Iteration 14: Program 7b78c6bc-4f07-4fea-9b6d-8a7f8967ff27 (parent: f9cbfb75-3266-4c63-87e7-a6723336ba4d) completed in 118.74s
+2026-06-07 03:31:15,531 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7391, accuracy=0.8360, accuracy_std=0.0054, balanced_accuracy=0.7391, balanced_accuracy_std=0.0132, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:32:33,496 - openevolve.process_parallel - INFO - Iteration 15: Program 5d8137c6-195c-4fe8-a4ac-81332fdcfe5b (parent: 45361018-c837-4c16-9b0b-11ad6a5c68a6) completed in 77.96s
+2026-06-07 03:32:33,496 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7607, accuracy=0.8512, accuracy_std=0.0054, balanced_accuracy=0.7607, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:32:33,496 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 15
+2026-06-07 03:32:33,496 - openevolve.database - INFO - Island Status:
+2026-06-07 03:32:33,496 - openevolve.database - INFO -  * Island 0: 8 programs, best=0.7607, avg=0.7275, diversity=0.05, gen=7 (best: f81809fd-0934-4e1d-99c7-e310174ab083)
+2026-06-07 03:32:33,496 - openevolve.database - INFO -    Island 1: 6 programs, best=0.7629, avg=0.7567, diversity=0.30, gen=7 (best: f9cbfb75-3266-4c63-87e7-a6723336ba4d)
+2026-06-07 03:32:33,512 - openevolve.database - INFO - Saved database with 16 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_15
+2026-06-07 03:32:33,512 - openevolve.controller - INFO - Saved best program at checkpoint 15 with metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:32:33,512 - openevolve.controller - INFO - Saved checkpoint at iteration 15 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_15
+2026-06-07 03:32:56,218 - openevolve.process_parallel - INFO - Iteration 16: Program c4203943-8030-431e-8d34-255b210b5f21 (parent: 1bddda48-7761-48a7-b97c-7a4bf4103f21) completed in 22.72s
+2026-06-07 03:32:56,218 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7520, accuracy=0.8302, accuracy_std=0.0087, balanced_accuracy=0.7520, balanced_accuracy_std=0.0341, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:33:39,719 - openevolve.process_parallel - INFO - Iteration 17: Program 3baa2855-a112-432c-a3cd-f4d4694cb0cd (parent: 5d8137c6-195c-4fe8-a4ac-81332fdcfe5b) completed in 43.51s
+2026-06-07 03:33:39,719 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7556, accuracy=0.8458, accuracy_std=0.0061, balanced_accuracy=0.7556, balanced_accuracy_std=0.0153, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:35:52,730 - openevolve.process_parallel - INFO - Iteration 18: Program bbac0701-651a-422a-bc01-1ae534303854 (parent: e7504fde-954a-4267-b6ef-e25fb4db122c) completed in 133.01s
+2026-06-07 03:35:52,730 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:37:18,539 - openevolve.process_parallel - INFO - Iteration 19: Program 8cb02857-a364-4828-9657-e85937ce5a8d (parent: 32f60565-8c63-4c9c-8005-ad814e3f8444) completed in 85.81s
+2026-06-07 03:37:18,539 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7607, accuracy=0.8512, accuracy_std=0.0054, balanced_accuracy=0.7607, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:39:48,744 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:39:48,744 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:39:48,744 - openevolve.process_parallel - INFO - Iteration 20: Program a9cd0042-4594-40ea-a16e-c401eb5a6d5b (parent: 1bddda48-7761-48a7-b97c-7a4bf4103f21) completed in 150.20s
+2026-06-07 03:39:48,744 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7604, accuracy=0.8447, accuracy_std=0.0048, balanced_accuracy=0.7604, balanced_accuracy_std=0.0103, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:39:48,744 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 20
+2026-06-07 03:39:48,744 - openevolve.database - INFO - Island Status:
+2026-06-07 03:39:48,760 - openevolve.database - INFO -  * Island 0: 9 programs, best=0.7607, avg=0.7596, diversity=0.10, gen=9 (best: f81809fd-0934-4e1d-99c7-e310174ab083)
+2026-06-07 03:39:48,760 - openevolve.database - INFO -    Island 1: 9 programs, best=0.7629, avg=0.7573, diversity=0.50, gen=10 (best: f9cbfb75-3266-4c63-87e7-a6723336ba4d)
+2026-06-07 03:39:48,776 - openevolve.database - INFO - Saved database with 20 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_20
+2026-06-07 03:39:48,792 - openevolve.controller - INFO - Saved best program at checkpoint 20 with metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:39:48,792 - openevolve.controller - INFO - Saved checkpoint at iteration 20 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_20
+2026-06-07 03:40:32,744 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:40:32,744 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:40:32,744 - openevolve.process_parallel - INFO - Iteration 21: Program 3229de27-d521-4827-b4b9-304e94b6cc6d (parent: 8cb02857-a364-4828-9657-e85937ce5a8d) completed in 44.00s
+2026-06-07 03:40:32,744 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7556, accuracy=0.8458, accuracy_std=0.0061, balanced_accuracy=0.7556, balanced_accuracy_std=0.0153, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:42:49,494 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:42:49,494 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:42:49,494 - openevolve.process_parallel - INFO - Iteration 22: Program 02af7609-6a84-4d29-a6c3-6f78235b7e99 (parent: b70a682c-a76e-45d6-85a1-9d4a60fe7c97) completed in 136.76s
+2026-06-07 03:42:49,494 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:43:33,627 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:43:33,627 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:43:33,627 - openevolve.process_parallel - INFO - Iteration 23: Program ae812b85-7ddc-488b-8343-c5d62392574f (parent: 5d8137c6-195c-4fe8-a4ac-81332fdcfe5b) completed in 44.13s
+2026-06-07 03:43:33,627 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7556, accuracy=0.8458, accuracy_std=0.0061, balanced_accuracy=0.7556, balanced_accuracy_std=0.0153, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:45:30,064 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 2, 'diversity': 1, 'balanced_accuracy': 4}
+2026-06-07 03:45:30,064 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:45:30,064 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:45:30,064 - openevolve.process_parallel - INFO - Iteration 24: Program e553aae9-9cc2-4a1f-a61c-542b0c9d95f7 (parent: f9cbfb75-3266-4c63-87e7-a6723336ba4d) completed in 116.43s
+2026-06-07 03:45:30,066 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7391, accuracy=0.8360, accuracy_std=0.0054, balanced_accuracy=0.7391, balanced_accuracy_std=0.0132, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:46:51,812 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:46:51,812 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:46:51,812 - openevolve.process_parallel - INFO - Iteration 25: Program 36072d79-906d-4b81-8889-2e9c09625836 (parent: 3baa2855-a112-432c-a3cd-f4d4694cb0cd) completed in 81.75s
+2026-06-07 03:46:51,812 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7607, accuracy=0.8512, accuracy_std=0.0054, balanced_accuracy=0.7607, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:46:51,812 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 25
+2026-06-07 03:46:51,812 - openevolve.database - INFO - Island Status:
+2026-06-07 03:46:51,812 - openevolve.database - INFO -  * Island 0: 12 programs, best=0.7607, avg=0.7590, diversity=0.10, gen=12 (best: f81809fd-0934-4e1d-99c7-e310174ab083)
+2026-06-07 03:46:51,812 - openevolve.database - INFO -    Island 1: 8 programs, best=0.7629, avg=0.7609, diversity=0.60, gen=12 (best: f9cbfb75-3266-4c63-87e7-a6723336ba4d)
+2026-06-07 03:46:51,844 - openevolve.database - INFO - Saved database with 20 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_25
+2026-06-07 03:46:51,844 - openevolve.controller - INFO - Saved best program at checkpoint 25 with metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:46:51,844 - openevolve.controller - INFO - Saved checkpoint at iteration 25 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_25
+2026-06-07 03:49:09,705 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:49:09,705 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:49:09,705 - openevolve.process_parallel - INFO - Iteration 26: Program a1de3cd4-de72-457d-9c58-f92eb4976505 (parent: b70a682c-a76e-45d6-85a1-9d4a60fe7c97) completed in 137.90s
+2026-06-07 03:49:09,707 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:50:49,494 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:50:49,494 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:50:49,494 - openevolve.process_parallel - INFO - Iteration 27: Program 885c4f29-03e9-439e-a535-b05660c8e63a (parent: f811df5f-947c-44ae-a5b1-d7e5cab2c1b0) completed in 99.78s
+2026-06-07 03:50:49,494 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7534, accuracy=0.8465, accuracy_std=0.0039, balanced_accuracy=0.7534, balanced_accuracy_std=0.0071, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:53:10,961 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:53:10,961 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:53:10,961 - openevolve.process_parallel - INFO - Iteration 28: Program 32a113e2-23f2-48c4-a5fc-8e836694d98f (parent: b70a682c-a76e-45d6-85a1-9d4a60fe7c97) completed in 141.47s
+2026-06-07 03:53:10,961 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:54:32,649 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:54:32,649 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:54:32,649 - openevolve.process_parallel - INFO - Iteration 29: Program db7abc1d-d53a-44bb-a592-62d45c34616d (parent: 36072d79-906d-4b81-8889-2e9c09625836) completed in 81.69s
+2026-06-07 03:54:32,649 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7607, accuracy=0.8512, accuracy_std=0.0054, balanced_accuracy=0.7607, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:56:55,332 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:56:55,332 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:56:55,332 - openevolve.process_parallel - INFO - Iteration 30: Program 992d1eda-b89c-4465-9894-1c6522317f7c (parent: bbac0701-651a-422a-bc01-1ae534303854) completed in 142.68s
+2026-06-07 03:56:55,332 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:56:55,332 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 30
+2026-06-07 03:56:55,332 - openevolve.database - INFO - Island Status:
+2026-06-07 03:56:55,332 - openevolve.database - INFO -  * Island 0: 9 programs, best=0.7607, avg=0.7604, diversity=0.05, gen=14 (best: f81809fd-0934-4e1d-99c7-e310174ab083)
+2026-06-07 03:56:55,332 - openevolve.database - INFO -    Island 1: 11 programs, best=0.7629, avg=0.7614, diversity=0.30, gen=15 (best: f9cbfb75-3266-4c63-87e7-a6723336ba4d)
+2026-06-07 03:56:55,370 - openevolve.database - INFO - Saved database with 20 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_30
+2026-06-07 03:56:55,370 - openevolve.controller - INFO - Saved best program at checkpoint 30 with metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 03:56:55,370 - openevolve.controller - INFO - Saved checkpoint at iteration 30 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_30
+2026-06-07 03:58:42,114 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 03:58:42,114 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 03:58:42,114 - openevolve.process_parallel - INFO - Iteration 31: Program 44051cfb-9b8f-46c8-b217-1c69af5bb86c (parent: 45361018-c837-4c16-9b0b-11ad6a5c68a6) completed in 106.78s
+2026-06-07 03:58:42,114 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7573, accuracy=0.8517, accuracy_std=0.0039, balanced_accuracy=0.7573, balanced_accuracy_std=0.0053, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:01:04,283 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:01:04,284 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:01:04,285 - openevolve.process_parallel - INFO - Iteration 32: Program 7303e0a2-9f71-4355-a05e-811224a7fc34 (parent: a9cd0042-4594-40ea-a16e-c401eb5a6d5b) completed in 142.17s
+2026-06-07 04:01:04,285 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7629, accuracy=0.8373, accuracy_std=0.0053, balanced_accuracy=0.7629, balanced_accuracy_std=0.0146, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:02:51,476 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:02:51,476 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:02:51,476 - openevolve.process_parallel - INFO - Iteration 33: Program ea73231d-88a9-4163-bb1a-9512b57433ae (parent: db7abc1d-d53a-44bb-a592-62d45c34616d) completed in 107.19s
+2026-06-07 04:02:51,476 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7573, accuracy=0.8517, accuracy_std=0.0039, balanced_accuracy=0.7573, balanced_accuracy_std=0.0053, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:03:02,553 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 0, 'diversity': 0, 'balanced_accuracy': 4}
+2026-06-07 04:03:02,553 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:03:02,553 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:03:02,554 - openevolve.process_parallel - INFO - Iteration 34: Program 222bf85b-fd42-4391-a585-25bfad62f7c5 (parent: 992d1eda-b89c-4465-9894-1c6522317f7c) completed in 11.08s
+2026-06-07 04:03:02,554 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8304, accuracy=0.8061, accuracy_std=0.0034, balanced_accuracy=0.8304, balanced_accuracy_std=0.0035, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:04:22,545 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 4, 'diversity': 0, 'balanced_accuracy': 3}
+2026-06-07 04:04:22,545 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:04:22,545 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:04:22,545 - openevolve.process_parallel - INFO - Iteration 35: Program 95ed8cde-f470-4252-bf7d-01cbd5c14199 (parent: ea73231d-88a9-4163-bb1a-9512b57433ae) completed in 79.99s
+2026-06-07 04:04:22,545 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7607, accuracy=0.8512, accuracy_std=0.0054, balanced_accuracy=0.7607, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:04:22,545 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 35
+2026-06-07 04:04:22,545 - openevolve.database - INFO - Island Status:
+2026-06-07 04:04:22,545 - openevolve.database - INFO -  * Island 0: 9 programs, best=0.7607, avg=0.7607, diversity=0.00, gen=17 (best: f81809fd-0934-4e1d-99c7-e310174ab083)
+2026-06-07 04:04:22,545 - openevolve.database - INFO -    Island 1: 11 programs, best=0.8304, avg=0.7684, diversity=1.17, gen=17 (best: 222bf85b-fd42-4391-a585-25bfad62f7c5)
+2026-06-07 04:04:22,561 - openevolve.database - INFO - Saved database with 20 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_35
+2026-06-07 04:04:22,561 - openevolve.controller - INFO - Saved best program at checkpoint 35 with metrics: combined_score=0.8304, accuracy=0.8061, accuracy_std=0.0034, balanced_accuracy=0.8304, balanced_accuracy_std=0.0035, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:04:22,561 - openevolve.controller - INFO - Saved checkpoint at iteration 35 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_35
+2026-06-07 04:04:35,859 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:04:35,859 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:04:35,859 - openevolve.process_parallel - INFO - Iteration 36: Program 481b669b-617f-4627-8496-33f49a24dd33 (parent: a9cd0042-4594-40ea-a16e-c401eb5a6d5b) completed in 13.31s
+2026-06-07 04:04:35,875 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8257, accuracy=0.8149, accuracy_std=0.0034, balanced_accuracy=0.8257, balanced_accuracy_std=0.0039, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:05:11,819 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 4, 'diversity': 0, 'balanced_accuracy': 2}
+2026-06-07 04:05:11,819 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:05:11,819 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:05:11,821 - openevolve.process_parallel - INFO - Iteration 37: Program b2ed9bf4-8f42-4805-8525-668a06c21047 (parent: f811df5f-947c-44ae-a5b1-d7e5cab2c1b0) completed in 35.96s
+2026-06-07 04:05:11,821 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6544, accuracy=0.7984, accuracy_std=0.0027, balanced_accuracy=0.6544, balanced_accuracy_std=0.0116, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:05:27,677 - openevolve.database - INFO - Island 1 MAP-Elites cell improved: {'model_id': 0, 'diversity': 0, 'balanced_accuracy': 4} (fitness: 0.830 -> 0.831)
+2026-06-07 04:05:27,677 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:05:27,677 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:05:27,677 - openevolve.database - INFO - Cleaned up 1 stale island best program references
+2026-06-07 04:05:27,677 - openevolve.process_parallel - INFO - Iteration 38: Program 1aaf57bb-eb5d-4789-a0b1-a6dcb3452f7c (parent: 222bf85b-fd42-4391-a585-25bfad62f7c5) completed in 15.86s
+2026-06-07 04:05:27,677 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8305, accuracy=0.8082, accuracy_std=0.0045, balanced_accuracy=0.8305, balanced_accuracy_std=0.0030, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:06:03,049 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 4, 'diversity': 0, 'balanced_accuracy': 2}
+2026-06-07 04:06:03,049 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:06:03,049 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:06:03,049 - openevolve.database - INFO - Cleaned up 1 stale island best program references
+2026-06-07 04:06:03,049 - openevolve.process_parallel - INFO - Iteration 39: Program c8866493-95ca-4a9a-b264-ec79accc2602 (parent: db7abc1d-d53a-44bb-a592-62d45c34616d) completed in 35.37s
+2026-06-07 04:06:03,049 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6544, accuracy=0.7984, accuracy_std=0.0027, balanced_accuracy=0.6544, balanced_accuracy_std=0.0116, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:06:18,848 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:06:18,848 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:06:18,848 - openevolve.process_parallel - INFO - Iteration 40: Program 1d3cf0a4-edf3-4c39-bdb5-4bceb0e35c7d (parent: bbac0701-651a-422a-bc01-1ae534303854) completed in 15.80s
+2026-06-07 04:06:18,848 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8305, accuracy=0.8082, accuracy_std=0.0045, balanced_accuracy=0.8305, balanced_accuracy_std=0.0030, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:06:18,848 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 40
+2026-06-07 04:06:18,848 - openevolve.database - INFO - Island Status:
+2026-06-07 04:06:18,848 - openevolve.database - INFO -  * Island 0: 8 programs, best=0.7607, avg=0.7607, diversity=0.00, gen=19 (best: 8cb02857-a364-4828-9657-e85937ce5a8d)
+2026-06-07 04:06:18,848 - openevolve.database - INFO -    Island 1: 11 programs, best=0.8305, avg=0.7809, diversity=2.25, gen=20 (best: 1aaf57bb-eb5d-4789-a0b1-a6dcb3452f7c)
+2026-06-07 04:06:18,891 - openevolve.database - INFO - Saved database with 20 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_40
+2026-06-07 04:06:18,893 - openevolve.controller - INFO - Saved best program at checkpoint 40 with metrics: combined_score=0.8305, accuracy=0.8082, accuracy_std=0.0045, balanced_accuracy=0.8305, balanced_accuracy_std=0.0030, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:06:18,893 - openevolve.controller - INFO - Saved checkpoint at iteration 40 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_40
+2026-06-07 04:10:45,070 - openevolve.process_parallel - ERROR - Error processing result from iteration 41: Feature dimension 'model_id' specified in config but not found in program metrics. Available metrics: ['error', 'timeout']. Built-in features: 'complexity', 'diversity', 'score'. Either remove 'model_id' from feature_dimensions or ensure your evaluator returns it.
+2026-06-07 04:11:00,790 - openevolve.database - INFO - Population size (22) exceeds limit (20), removing 2 programs
+2026-06-07 04:11:00,790 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:11:00,790 - openevolve.process_parallel - INFO - Iteration 42: Program 2eb5e822-0d5b-4406-9c92-1035663e7a2a (parent: 481b669b-617f-4627-8496-33f49a24dd33) completed in 15.72s
+2026-06-07 04:11:00,790 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8305, accuracy=0.8082, accuracy_std=0.0045, balanced_accuracy=0.8305, balanced_accuracy_std=0.0030, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:11:39,004 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 4, 'diversity': 0, 'balanced_accuracy': 2}
+2026-06-07 04:11:39,004 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:11:39,004 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:11:39,004 - openevolve.process_parallel - INFO - Iteration 43: Program be5ac8ff-a5ea-45f8-b502-1b1d87295f20 (parent: 5d8137c6-195c-4fe8-a4ac-81332fdcfe5b) completed in 38.21s
+2026-06-07 04:11:39,004 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6544, accuracy=0.7984, accuracy_std=0.0027, balanced_accuracy=0.6544, balanced_accuracy_std=0.0116, valid_pipeline=1.0000, model_id=3.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:11:55,793 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:11:55,793 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:11:55,793 - openevolve.process_parallel - INFO - Iteration 44: Program 2f092117-24c2-42f5-8d45-6481af3a28c2 (parent: bbac0701-651a-422a-bc01-1ae534303854) completed in 16.80s
+2026-06-07 04:11:55,793 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8305, accuracy=0.8082, accuracy_std=0.0045, balanced_accuracy=0.8305, balanced_accuracy_std=0.0030, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:00,576 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'model_id': 4, 'diversity': 0, 'balanced_accuracy': 4}
+2026-06-07 04:12:00,576 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:12:00,576 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:12:00,576 - openevolve.process_parallel - INFO - Iteration 45: Program e8973ecc-f8b9-4b3d-8e36-63747f66c5d5 (parent: 5d8137c6-195c-4fe8-a4ac-81332fdcfe5b) completed in 4.77s
+2026-06-07 04:12:00,576 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7788, accuracy=0.8624, accuracy_std=0.0046, balanced_accuracy=0.7788, balanced_accuracy_std=0.0063, valid_pipeline=1.0000, model_id=4.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:00,576 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 45
+2026-06-07 04:12:00,576 - openevolve.database - INFO - Island Status:
+2026-06-07 04:12:00,576 - openevolve.database - INFO -  * Island 0: 6 programs, best=0.7788, avg=0.7637, diversity=0.00, gen=21 (best: e8973ecc-f8b9-4b3d-8e36-63747f66c5d5)
+2026-06-07 04:12:00,576 - openevolve.database - INFO -    Island 1: 13 programs, best=0.8305, avg=0.7885, diversity=3.00, gen=22 (best: 1aaf57bb-eb5d-4789-a0b1-a6dcb3452f7c)
+2026-06-07 04:12:00,608 - openevolve.database - INFO - Saved database with 20 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_45
+2026-06-07 04:12:00,608 - openevolve.controller - INFO - Saved best program at checkpoint 45 with metrics: combined_score=0.8305, accuracy=0.8082, accuracy_std=0.0045, balanced_accuracy=0.8305, balanced_accuracy_std=0.0030, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:00,608 - openevolve.controller - INFO - Saved checkpoint at iteration 45 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_45
+2026-06-07 04:12:16,010 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:12:16,010 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:12:16,010 - openevolve.process_parallel - INFO - Iteration 46: Program b8244746-dae8-4aa7-bdd3-db29e9cc9372 (parent: 1d3cf0a4-edf3-4c39-bdb5-4bceb0e35c7d) completed in 15.43s
+2026-06-07 04:12:16,010 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8149, accuracy=0.8119, accuracy_std=0.0041, balanced_accuracy=0.8149, balanced_accuracy_std=0.0065, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:20,121 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:12:20,121 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:12:20,121 - openevolve.process_parallel - INFO - Iteration 47: Program 7563d810-685c-4959-9bcc-2a817f3a5fa3 (parent: 8cb02857-a364-4828-9657-e85937ce5a8d) completed in 4.11s
+2026-06-07 04:12:20,121 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7741, accuracy=0.8611, accuracy_std=0.0044, balanced_accuracy=0.7741, balanced_accuracy_std=0.0068, valid_pipeline=1.0000, model_id=4.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:37,222 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:12:37,222 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:12:37,222 - openevolve.process_parallel - INFO - Iteration 48: Program e3e353ed-da81-4009-aa24-17c8924e8e64 (parent: 7303e0a2-9f71-4355-a05e-811224a7fc34) completed in 17.10s
+2026-06-07 04:12:37,222 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8305, accuracy=0.8082, accuracy_std=0.0045, balanced_accuracy=0.8305, balanced_accuracy_std=0.0030, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:41,689 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:12:41,689 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:12:41,689 - openevolve.process_parallel - INFO - Iteration 49: Program 909f5c61-7566-455f-a339-3697e9bbe5e9 (parent: 7563d810-685c-4959-9bcc-2a817f3a5fa3) completed in 4.47s
+2026-06-07 04:12:41,689 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7788, accuracy=0.8624, accuracy_std=0.0046, balanced_accuracy=0.7788, balanced_accuracy_std=0.0063, valid_pipeline=1.0000, model_id=4.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:45,945 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'model_id': 4, 'diversity': 0, 'balanced_accuracy': 4}
+2026-06-07 04:12:45,945 - openevolve.database - INFO - Population size (21) exceeds limit (20), removing 1 programs
+2026-06-07 04:12:45,945 - openevolve.database - INFO - Population size after cleanup: 20
+2026-06-07 04:12:45,945 - openevolve.process_parallel - INFO - Iteration 50: Program 1a1738b8-968a-479d-b1d0-025e06c337a4 (parent: 1d3cf0a4-edf3-4c39-bdb5-4bceb0e35c7d) completed in 4.26s
+2026-06-07 04:12:45,945 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7826, accuracy=0.8630, accuracy_std=0.0038, balanced_accuracy=0.7826, balanced_accuracy_std=0.0043, valid_pipeline=1.0000, model_id=4.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:45,945 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 50
+2026-06-07 04:12:45,945 - openevolve.database - INFO - Island Status:
+2026-06-07 04:12:45,945 - openevolve.database - INFO -  * Island 0: 3 programs, best=0.7788, avg=0.7772, diversity=0.87, gen=23 (best: e8973ecc-f8b9-4b3d-8e36-63747f66c5d5)
+2026-06-07 04:12:45,945 - openevolve.database - INFO -    Island 1: 16 programs, best=0.8305, avg=0.7924, diversity=3.45, gen=25 (best: 1aaf57bb-eb5d-4789-a0b1-a6dcb3452f7c)
+2026-06-07 04:12:45,981 - openevolve.database - INFO - Saved database with 20 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_50
+2026-06-07 04:12:45,981 - openevolve.controller - INFO - Saved best program at checkpoint 50 with metrics: combined_score=0.8305, accuracy=0.8082, accuracy_std=0.0045, balanced_accuracy=0.8305, balanced_accuracy_std=0.0030, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:45,981 - openevolve.controller - INFO - Saved checkpoint at iteration 50 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_50
+2026-06-07 04:12:46,008 - openevolve.database - INFO - Saved database with 20 programs to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_50
+2026-06-07 04:12:46,008 - openevolve.controller - INFO - Saved best program at checkpoint 50 with metrics: combined_score=0.8305, accuracy=0.8082, accuracy_std=0.0045, balanced_accuracy=0.8305, balanced_accuracy_std=0.0030, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:46,008 - openevolve.controller - INFO - Saved checkpoint at iteration 50 to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\checkpoints\checkpoint_50
+2026-06-07 04:12:46,335 - openevolve.process_parallel - INFO - Stopped process pool
+2026-06-07 04:12:46,335 - openevolve.evolution_trace - INFO - Evolution tracing complete. Total traces: 45
+2026-06-07 04:12:46,341 - openevolve.evolution_trace - INFO - Improvement rate: 62.22%
+2026-06-07 04:12:46,341 - openevolve.evolution_trace - INFO - Best improvements: {'combined_score': 0.2606613090983574, 'accuracy': 0.09202240032661624, 'accuracy_std': 0.005299684972756912, 'balanced_accuracy': 0.2606613090983574, 'balanced_accuracy_std': 0.0195159760864165, 'valid_pipeline': 0.0, 'model_id': 3.0, 'n_samples': 0, 'n_features': 0}
+2026-06-07 04:12:46,341 - openevolve.evolution_trace - INFO - Worst declines: {'combined_score': -0.1063007444731967, 'accuracy': -0.05274889282501982, 'accuracy_std': -0.0026466085975767155, 'balanced_accuracy': -0.1063007444731967, 'balanced_accuracy_std': -0.011581288916091762, 'valid_pipeline': 0.0, 'model_id': -2.0, 'n_samples': 0, 'n_features': 0}
+2026-06-07 04:12:46,341 - openevolve.controller - INFO - Evolution tracer closed
+2026-06-07 04:12:46,341 - openevolve.controller - INFO - Using tracked best program: 1aaf57bb-eb5d-4789-a0b1-a6dcb3452f7c
+2026-06-07 04:12:46,341 - openevolve.controller - INFO - Evolution complete. Best program has metrics: combined_score=0.8305, accuracy=0.8082, accuracy_std=0.0045, balanced_accuracy=0.8305, balanced_accuracy_std=0.0030, valid_pipeline=1.0000, model_id=1.0000, n_samples=26048.0000, n_features=14.0000
+2026-06-07 04:12:46,341 - openevolve.controller - INFO - Saved best program to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\best\best_program.py with program info to experiments\variating_initial_program\adult\mlp_s789H45\adult_deepseek_50iter_20260607_030515\best\best_program_info.json

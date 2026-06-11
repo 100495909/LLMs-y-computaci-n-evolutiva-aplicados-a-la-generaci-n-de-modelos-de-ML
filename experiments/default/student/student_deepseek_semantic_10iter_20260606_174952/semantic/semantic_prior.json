@@ -1,0 +1,36 @@
+{
+  "interpretation": "Multiclass classification on all-numeric student data with moderate class imbalance, many low-cardinality encoded categoricals, and skewed features with outliers.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost"
+  ],
+  "discouraged_models": [
+    "logistic_regression",
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models for robustness to outliers and skewed features.",
+    "Use ordinal encoding for low-cardinality encoded categorical features.",
+    "Apply quantile uniform transformation to reduce skew and handle outliers.",
+    "Consider balanced class_weight for logistic_regression and svm if used.",
+    "Tune max_depth and n_estimators for random_forest and xgboost.",
+    "Use select_k_best with k=10 or 'all' to manage feature space."
+  ]
+}

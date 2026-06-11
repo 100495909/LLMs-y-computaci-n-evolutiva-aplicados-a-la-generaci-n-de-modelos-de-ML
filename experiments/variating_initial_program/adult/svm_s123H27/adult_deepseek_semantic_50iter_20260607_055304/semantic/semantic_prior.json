@@ -1,0 +1,36 @@
+{
+  "interpretation": "The adult dataset has a mix of numeric and categorical features with moderate missing values and high cardinality in 'native_country'. The target is imbalanced (76% vs 24%). Numeric features show skewness and potential outliers. Recommended models should handle non-linearity and feature diversity.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost"
+  ],
+  "discouraged_models": [
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer ensemble models for robustness to outliers and skew.",
+    "Use median imputation for skewed numeric features.",
+    "Apply quantile uniform transformation to reduce skew.",
+    "Use onehot encoding for categorical features with manageable cardinality.",
+    "Consider class_weight='balanced' for models to handle imbalance.",
+    "Experiment with feature selection to reduce impact of high cardinality.",
+    "Avoid SVM due to scaling sensitivity and class imbalance."
+  ]
+}

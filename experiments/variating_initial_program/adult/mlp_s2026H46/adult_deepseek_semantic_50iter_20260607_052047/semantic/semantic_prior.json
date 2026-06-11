@@ -1,0 +1,37 @@
+{
+  "interpretation": "Adult dataset: binary classification with moderate imbalance (75.9% vs 24.1%), mix of numeric and categorical features, some high-cardinality categoricals (native_country with 41 unique values), missing values in 3 columns (global rate ~0.9%), skewed numeric features (fnlwgt, capital_gain, capital_loss), and possible outliers in hours_per_week. Preprocessing should handle missing values, skew, and high cardinality. Tree-based models are likely robust; linear models may need scaling and handling of outliers.",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "svm",
+    "logistic_regression"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Consider using ordinal encoder for high-cardinality categoricals to avoid explosion of features.",
+    "Apply quantile_uniform transformation to reduce skew and mitigate outlier influence.",
+    "Use median imputation for missing values as it is robust to outliers.",
+    "Standard scaling is recommended for models sensitive to feature magnitudes.",
+    "Select top k features (e.g., 10) to reduce noise and improve generalization.",
+    "Try balanced class_weight or subsample to handle class imbalance.",
+    "For XGBoost, tune learning_rate and n_estimators; for RandomForest, tune max_depth and min_samples_split."
+  ]
+}

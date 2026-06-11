@@ -1,0 +1,34 @@
+{
+  "interpretation": "Multi-class classification dataset with all numeric features, no missing values, moderate class imbalance, and many skewed features with outliers. Prioritize robust models and preprocessing that handle skew and outliers.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost"
+  ],
+  "discouraged_models": [
+    "logistic_regression"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "onehot"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "none"
+    ]
+  },
+  "mutation_guidance": [
+    "Test quantile uniform transformation to reduce skew and outlier impact",
+    "Use standard scaler to normalize feature scales",
+    "Explore tree-based models to handle non-linear relationships and outliers",
+    "Consider balanced class weights for imbalanced classes",
+    "Avoid logistic regression due to skew and outliers harming linearity"
+  ]
+}

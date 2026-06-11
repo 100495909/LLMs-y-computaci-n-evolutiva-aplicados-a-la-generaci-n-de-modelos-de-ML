@@ -1,0 +1,35 @@
+{
+  "interpretation": "Adult income dataset with moderate imbalance, missing values in categorical columns, skewed numeric features, and high-cardinality categorical features. Suggests robust preprocessing and models that handle mixed data types.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer median imputation over mean for skewed numeric features.",
+    "Use ordinal encoding for high-cardinality categorical features.",
+    "Apply quantile_uniform transformation to reduce skew.",
+    "Consider select_k_best to reduce dimensionality from high-cardinality features.",
+    "For models, prioritize tree-based methods that handle non-linearities and outliers."
+  ]
+}

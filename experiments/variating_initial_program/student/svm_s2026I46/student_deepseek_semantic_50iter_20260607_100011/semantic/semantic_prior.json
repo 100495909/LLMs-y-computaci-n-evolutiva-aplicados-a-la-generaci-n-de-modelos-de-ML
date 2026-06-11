@@ -1,0 +1,39 @@
+{
+  "interpretation": "Multiclass classification on a medium-sized (3539 samples) all-numeric dataset with no missing values and many skewed features and outliers. The target is imbalanced (class 2 dominates). Several columns are likely encoded categoricals. Robust preprocessing and handling of imbalance are key.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "logistic_regression"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "mean"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models (random_forest, xgboost) for robustness to skew and outliers.",
+    "Use standard scaler to normalize numeric features.",
+    "Apply quantile_uniform transformation to handle skewed features.",
+    "Consider select_k_best feature selection with k=10 or 'all' to reduce noise from encoded categoricals.",
+    "For logistic_regression, try class_weight='balanced' to handle imbalance.",
+    "For random_forest and xgboost, use class_weight='balanced' or adjust sample weights.",
+    "Avoid SVM and MLP due to sensitivity to outliers and scaling without extensive tuning.",
+    "Use ordinal encoder for likely ordinal encoded categorical features."
+  ]
+}

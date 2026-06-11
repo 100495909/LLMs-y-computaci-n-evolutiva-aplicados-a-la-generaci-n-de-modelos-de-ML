@@ -1,0 +1,53 @@
+{
+  "method": "random_search",
+  "dataset": {
+    "dataset": "student",
+    "target": "Target",
+    "source": "data/student_dropout.csv",
+    "n_samples": 4424,
+    "n_features": 36
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "n_train_samples": 3539,
+    "n_test_samples": 885
+  },
+  "config": null,
+  "iterations": 10,
+  "evaluations": 10,
+  "seed": 321,
+  "timeout_seconds": 180,
+  "output_dir": "experiments\\random\\student\\student_random_10eval_seed321_20260606_185848",
+  "created_at": "2026-06-06T18:58:48",
+  "duration_seconds": 83.56158680000044,
+  "duration": "1m 23.56s",
+  "train_metrics": {
+    "combined_score": 0.6999431957174475,
+    "accuracy": 0.7762044606397686,
+    "accuracy_std": 0.012237010283677798,
+    "balanced_accuracy": 0.6999431957174475,
+    "balanced_accuracy_std": 0.01668256064814912
+  },
+  "best_config": {
+    "imputer": "mean",
+    "scaler": "none",
+    "encoder": "onehot",
+    "transformation": "quantile_uniform",
+    "feature_selection": "none",
+    "feature_selection_k": 10,
+    "model": "xgboost",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 7,
+      "learning_rate": 0.2,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0
+    }
+  },
+  "test_metrics": {
+    "test_accuracy": 0.7581920903954802,
+    "test_balanced_accuracy": 0.6840743274830596
+  }
+}

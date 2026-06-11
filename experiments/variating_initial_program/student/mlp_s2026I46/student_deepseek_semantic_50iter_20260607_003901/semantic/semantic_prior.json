@@ -1,0 +1,37 @@
+{
+  "interpretation": "Multiclass classification on a fully numeric dataset with moderate class imbalance and many skewed features. Outliers present in grade and enrollment features.",
+  "recommended_models": [
+    "random_forest",
+    "xgboost",
+    "svm"
+  ],
+  "discouraged_models": [
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Prefer tree-based models (random_forest, xgboost) for robustness to skewed features and outliers.",
+    "Use median imputation to handle potential outlier influence.",
+    "Standard scaling is recommended for SVM and logistic regression if used.",
+    "Quantile uniform transformation can help normalize skewed features.",
+    "Enable class_weight='balanced' for logistic_regression, random_forest, and svm to handle class imbalance.",
+    "Consider feature selection with k between 5 and 10 given 36 features.",
+    "Avoid MLP due to limited data and many skewed features; it may underperform without extensive tuning."
+  ]
+}

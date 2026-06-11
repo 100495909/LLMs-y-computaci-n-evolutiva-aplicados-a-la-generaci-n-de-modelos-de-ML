@@ -1,0 +1,20 @@
+{
+  "id": "95aa7118-cc14-49ca-8688-90548749c7c6",
+  "generation": 2,
+  "iteration": 4,
+  "timestamp": 1780764073.6524842,
+  "parent_id": "e7eaec2b-4a95-4447-98e0-af2beb938295",
+  "metrics": {
+    "combined_score": 0.8349754222604135,
+    "accuracy": 0.8127303364286453,
+    "accuracy_std": 0.004865166105218867,
+    "balanced_accuracy": 0.8349754222604135,
+    "balanced_accuracy_std": 0.003086538420705822,
+    "valid_pipeline": 1.0,
+    "model_id": 1.0,
+    "n_samples": 26048,
+    "n_features": 14
+  },
+  "language": "python",
+  "saved_at": 1780764480.4312484
+}

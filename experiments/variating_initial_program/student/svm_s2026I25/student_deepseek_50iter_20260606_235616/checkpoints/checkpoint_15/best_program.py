@@ -1,0 +1,18 @@
+# EVOLVE-BLOCK-START
+def get_pipeline_config():
+    return {
+        "imputer": "mean",
+        "scaler": "standard",
+        "encoder": "ordinal",
+        "transformation": "quantile_uniform",
+        "feature_selection": "select_k_best",
+        "feature_selection_k": 10,
+        "model": "svm",
+        "params": {
+            "C": 10.0,
+            "kernel": "rbf",
+            "gamma": "scale",
+            "class_weight": "balanced",
+        },
+    }
+# EVOLVE-BLOCK-END

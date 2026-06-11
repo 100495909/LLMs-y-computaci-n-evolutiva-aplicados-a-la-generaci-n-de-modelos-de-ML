@@ -1,0 +1,38 @@
+{
+  "interpretation": "Tabular dataset with mixed numeric and categorical features, moderate class imbalance (76/24), some missing values in categorical columns, skewed numeric features, and one high-cardinality categorical feature (native_country with 41 unique values).",
+  "recommended_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "discouraged_models": [
+    "svm",
+    "mlp"
+  ],
+  "recommended_preprocessing": {
+    "imputer": [
+      "median"
+    ],
+    "scaler": [
+      "standard"
+    ],
+    "encoder": [
+      "ordinal"
+    ],
+    "transformation": [
+      "quantile_uniform"
+    ],
+    "feature_selection": [
+      "select_k_best"
+    ]
+  },
+  "mutation_guidance": [
+    "Consider using ordinal encoding for native_country due to high cardinality.",
+    "Use median imputation for categorical features with missing values.",
+    "Apply quantile uniform transformation to reduce skew in fnlwgt, capital_gain, and capital_loss.",
+    "Use select_k_best with k=10 to reduce dimensionality while retaining informative features.",
+    "Prefer tree-based models (xgboost, random_forest) that handle mixed data and outliers well.",
+    "Avoid SVM and MLP as they may be computationally expensive and sensitive to scaling and outliers.",
+    "For logistic regression, consider balanced class_weight to address class imbalance.",
+    "Experiment with polynomial features only if linear relationships are suspected."
+  ]
+}
